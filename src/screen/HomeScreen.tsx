@@ -28,19 +28,19 @@ const steps = [
   {
     title: 'Submit your job.',
     description:
-      'Enter your pickup, destination, container details and TDO. The system checks your TDO is at least 24 hours out. Our ops team reviews your documents before anything moves.',
+      'Enter your pickup, destination and cargo, and upload the TDO, Terminal Exit Note and Customs Gate Pass. Your TDO must be at least 24 hours away. Our ops team reviews every document before your job goes live.',
     image: howDocumentsCard,
   },
   {
-    title: 'Pick your trucker.',
+    title: 'Set your price. Pick your trucker.',
     description:
-      'Receive offers from verified truckers with their rates and ratings. Accept the one that works. Your payment locks in escrow immediately. 30% mobilizes your driver upfront.',
+      'Start from the Trukkas recommended fare and fund the job into escrow. Verified truckers send offers with their price and rating, and you accept the one that works.',
     image: howEscrowCard,
   },
   {
     title: 'Track it. Confirm it. Done.',
     description:
-      'Watch your cargo move on live GPS. At delivery, share your unlock code to start offloading. Confirm completion and the final 70% releases to the trucker automatically.',
+      'Follow your cargo on a live map. The trucker gets 30% at pickup. At delivery, share your unlock code to start offloading, then confirm the container is returned to release the final 70%.',
     image: howTimelineCard,
   },
 ]
@@ -79,8 +79,8 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16, duration: 0.55 }}
           >
-            Request a truck in minutes, get matched instantly, and follow every
-            step-from document approval to delivery.
+            Post a job in minutes, get offers from verified truckers, and follow
+            every step, from document approval to delivery.
           </motion.p>
 
           <motion.div
@@ -160,7 +160,7 @@ function DocumentsCard() {
   const docs = [
     ['TDO_Apapa_May14.pdf', 'Approved', 'success'],
     ['Terminal_Exit_Note.pdf', 'Approved', 'success'],
-    ['Gate_Pass.pdf', 'Under review', 'review'],
+    ['Customs_Gate_Pass.pdf', 'Under review', 'review'],
   ]
 
   return (
@@ -281,15 +281,17 @@ function AudienceSection() {
     {
       label: 'For Freight Forwarders',
       title: 'You set the job. We handle the rest.',
-      body: 'Create a request in minutes. Accept an offer from a verified trucker, track your container in real time, and pay only when delivery is confirmed and your container is back at dock.',
+      body: 'Post a job in minutes and set your price from our recommended fare. Your money stays in escrow while verified truckers compete for the job, and the final payment is only released once your container is back.',
+      href: '#get-the-app',
       button: 'See full flow',
       image: truckSunset,
     },
     {
       label: 'For Truckers',
       title: 'Earn more. Keep more.',
-      body: 'Accept jobs that fit your fleet. Receive 30% mobilization upfront to cover fuel and prep with the remainder paid immediately on confirmed delivery.',
-      button: 'Register your fleet',
+      body: 'Bid on jobs that fit your fleet, with the fare and bid range shown upfront. Get 30% at pickup to cover fuel and port costs, and the remaining 70% once the container is returned.',
+      button: 'For truckers',
+      href: '/for-truckers',
       image: truckField,
     },
   ]
@@ -322,7 +324,7 @@ function AudienceSection() {
               {panel.body}
             </p>
             <a
-              href="#get-the-app"
+              href={panel.href}
               className="focus-ring mt-6 inline-flex h-9 w-[146px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[6px] bg-trukkas-blue px-4 py-2 text-[11px] font-bold text-white shadow-[0px_4px_40px_0px_#0241E84D] transition hover:-translate-y-0.5 md:mt-7 md:h-11 md:w-fit md:rounded-[5px] md:px-5 md:py-0 md:text-[13px]"
             >
               {panel.button} <ArrowRight size={14} className="md:size-[15px]" />
@@ -424,8 +426,8 @@ function AppSection() {
           The freight marketplace in your pocket.
         </h2>
         <p className="mx-auto mt-6 max-w-[500px] text-[15px] font-medium leading-7 text-cool-700">
-          Request trucks, track jobs, manage documents, confirm deliveries - all
-          from one app. Available on iOS and Android.
+          Forwarders post and track jobs, and drivers run every trip, from one
+          app on iOS and Android. Trucking companies manage their fleet on the web.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 md:gap-3">
           <StoreBadge

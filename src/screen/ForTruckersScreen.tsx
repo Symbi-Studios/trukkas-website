@@ -30,33 +30,33 @@ const benefitCards: Array<{
   icon: ImageAsset
 }> = [
   {
-    title: '30% upfront every single job',
+    title: '30% at pickup, every job',
     description:
-      'Your driver is assigned and 30% hits your wallet before the truck moves. Fuel, port costs and prep are covered before you start.',
+      'As soon as your driver confirms pickup, 30% of the fare lands in your wallet. Fuel and port costs are covered from the start of the trip.',
     icon: whyUpfrontIcon,
   },
   {
     title: 'Automatic settlement',
     description:
-      'The remaining 70% is credited to your wallet automatically on job completion. Withdraw to your bank whenever you are ready.',
+      'The remaining 70% is credited when the forwarder confirms the container is back, or automatically if they don\'t respond in time. Withdraw to your bank whenever you are ready.',
     icon: whySettlementIcon,
   },
   {
-    title: 'Full details before you commit',
+    title: 'Full details before you bid',
     description:
-      'See the route, cargo type, container size and payout before you accept. No surprises after the fact.',
+      'See the route, cargo, container sizes, number of trucks, the recommended fare and the allowed bid range before you commit. No surprises after the fact.',
     icon: whyDetailsIcon,
   },
   {
     title: 'Disputes are handled properly',
     description:
-      'Every dispute goes through a formal resolution process. No arbitrary payment holds, no unilateral decisions.',
+      'Every dispute goes through a formal resolution process run by Trukkas. Payment on a disputed job is held until it is resolved, never decided by one side alone.',
     icon: whyDisputesIcon,
   },
   {
     title: 'Your reputation works for you',
     description:
-      'A strong completion record and consistent GPS compliance means more job offers and better visibility on the platform.',
+      'Forwarders rate every completed job. A strong record and on-time deliveries mean more work and better visibility on the platform.',
     icon: whyReputationIcon,
   },
 ]
@@ -69,34 +69,35 @@ const accountTypes: Array<{
   {
     title: 'Individual Owner-Driver',
     description:
-      'You own a truck and you drive it. Complete your verification, get approved and start receiving job offers. No company structure required.',
+      'You own a truck and you drive it. Sign up in the Trukkas app, get verified and start bidding on single-truck jobs. No company structure required.',
     icon: User,
   },
   {
     title: 'Trucking Company',
     description:
-      'Manage your fleet from a single dashboard. Invite drivers, assign jobs and track deliveries across your entire operation. All earnings go into one company wallet.',
+      'Run your fleet from the web dashboard. Bid on jobs of any size, invite drivers, assign each container and track every trip. All earnings go into one company wallet.',
     icon: Building2,
   },
 ]
 
 const requirementGroups = [
   {
-    title: 'All truckers',
+    title: 'Owner-drivers',
     items: [
-      'NIN (National Identification Number)',
-      "Driver's licence (upload required)",
-      'Truck registration details',
-      'Truck year: 2002 or newer',
-      'CAC certificate of incorporation',
+      'NIN and BVN',
+      "Driver's licence",
+      'Proof of address',
+      'Truck details: plate number, year and vehicle type',
     ],
   },
   {
-    title: 'Companies (Additional)',
+    title: 'Trucking companies',
     items: [
-      'CAC certificate of incorporation',
-      "Director's government-issued ID",
-      'Bank introduction letter',
+      'CAC certificate',
+      'TIN certificate',
+      'Goods-in-Transit insurance',
+      'Truck details for each vehicle',
+      "Drivers verify their NIN, BVN, driver's licence and proof of address, then join with your invite code",
     ],
   },
 ]
@@ -357,8 +358,8 @@ function AppDownloadSection() {
           The freight marketplace in your pocket.
         </h2>
         <p className="mt-5 max-w-[340px] text-[13px] font-medium leading-6 text-white/90">
-          Request trucks, track jobs, manage documents, confirm deliveries - all
-          from one app. Available on iOS and Android.
+          Forwarders post and track jobs, and drivers run every trip, from one
+          app on iOS and Android. Trucking companies manage their fleet on the web.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />

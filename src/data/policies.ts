@@ -2278,7 +2278,7 @@ export const policies = [
       },
       {
         "kind": "paragraph",
-        "text": "The Platform may facilitate negotiations, counter-offers, and communications between Users regarding pricing, schedules, routes, and other transportation requirements."
+        "text": "The Platform facilitates offers on Jobs within the pricing limits shown on each Job. Users do not communicate with each other directly through the Platform; any questions about a Job are handled by Trukkas."
       },
       {
         "kind": "subsection",
@@ -2678,7 +2678,7 @@ export const policies = [
       },
       {
         "kind": "paragraph",
-        "text": "The Platform, including its software, source code, databases, architecture, designs, trademarks, logos, graphics, interfaces, text, content, features, functionality, and all associated intellectual property rights, are owned by or licensed to Trukkas Global Services Limited and are protected by applicable intellectual property laws."
+        "text": "The Platform, including its software, source code, databases, architecture, designs, trademarks, logos, graphics, interfaces, text, content, features, functionality, and all associated intellectual property rights, are owned by or licensed to Trukkas Global Logistics and Supply Ltd and are protected by applicable intellectual property laws."
       },
       {
         "kind": "subsection",
@@ -3082,7 +3082,7 @@ export const policies = [
       },
       {
         "kind": "paragraph",
-        "text": "Each User agrees to indemnify, defend, and hold harmless Trukkas Global Services Limited, its affiliates, directors, officers, employees, agents, contractors, successors, and assigns from and against any claims, actions, demands, losses, damages, liabilities, penalties, fines, costs, and expenses (including reasonable legal fees) arising out of or relating to:"
+        "text": "Each User agrees to indemnify, defend, and hold harmless Trukkas Global Logistics and Supply Ltd, its affiliates, directors, officers, employees, agents, contractors, successors, and assigns from and against any claims, actions, demands, losses, damages, liabilities, penalties, fines, costs, and expenses (including reasonable legal fees) arising out of or relating to:"
       },
       {
         "kind": "listItem",
@@ -3290,7 +3290,7 @@ export const policies = [
       },
       {
         "kind": "paragraph",
-        "text": "Trukkas Global Services Limited"
+        "text": "Trukkas Global Logistics and Supply Ltd"
       },
       {
         "kind": "paragraph",

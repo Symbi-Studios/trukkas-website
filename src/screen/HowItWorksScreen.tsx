@@ -35,99 +35,99 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
     {
       title: 'Create your account',
       description:
-        'Register, verify your identity and fund your wallet. Your wallet covers the job cost and is checked before your request goes live.',
+        'Sign up in the Trukkas app and verify your identity with your NIN and BVN. Your wallet comes with its own bank account number, so you fund it by bank transfer.',
       icon: User,
     },
     {
-      title: 'Submit your job request',
+      title: 'Tell us what you are moving',
       description:
-        'Enter your pickup port, destination and container details. Upload your TDO and Terminal Exit Note. Your TDO must be at least 24 hours out before your request is submitted.',
-      icon: FileText,
+        'Choose Port-to-Destination or Port-to-Port, enter your pickup and delivery points, and add your containers or bulk cargo and how many trucks you need. Your TDO date must be at least 24 hours away.',
+      icon: Truck,
     },
     {
-      title: 'Documents reviewed by our ops team',
+      title: 'Upload your documents for review',
       description:
-        "Our ops team reviews your TDO and Terminal Exit Note before any driver is dispatched. If something is wrong, you're told exactly what can and cannot be fixed without restarting.",
+        "Upload the TDO, Terminal Exit Note and Customs Gate Pass for each container. Our ops team reviews them before your job goes live. If one is rejected, you'll see why and can replace just that document.",
       icon: CheckSquare,
     },
     {
-      title: 'Receive offers pick your trucker',
+      title: 'Set your price and fund the job',
       description:
-        'Verified truckers send you offers with their rating, truck type and price. Compare them side by side and accept the best one before the timer runs out.',
+        'Trukkas recommends a fare for your route and cargo. Keep it or adjust it, see the full breakdown including the platform fee, and fund the job from your wallet. Your money is held in escrow from that moment.',
       icon: Lock,
     },
     {
-      title: 'Driver assigned. Job begins.',
+      title: 'Compare offers and accept one',
       description:
-        'The trucker assigns a driver and truck. 30% is released upfront to cover mobilization costs. The remaining 70% stays in escrow until you confirm delivery.',
-      icon: Truck,
+        "Verified trucking companies and owner-drivers send offers showing their price, rating and completed jobs. One offer covers every truck the job needs. Accept the one you want, or raise your price if you'd like more interest.",
+      icon: Search,
     },
     {
       title: 'Track every milestone in real time',
       description:
-        'Track your truck on live GPS from the moment it departs the terminal. Every checkpoint is logged and timestamped so you always know where your cargo is.',
+        'Follow your truck on a live map from pickup to delivery. Every stage is logged and timestamped. When the driver collects your cargo, the trucker receives 30% of the fare to cover the trip.',
       icon: Globe2,
     },
     {
-      title: 'Driver arrives.',
+      title: 'Unlock offloading',
       description:
-        'When your driver arrives, you share a unique unlock code to begin offloading. You have 48 hours from arrival to complete offloading before demurrage charges kick in.',
+        'When your cargo arrives you have 48 hours of free time. Get your unlock code in the app and share it with the driver to start offloading. If free time runs out first, demurrage is charged per day until offloading starts.',
       icon: FileText,
     },
     {
-      title: 'Offloading confirmed. Job closed. 70% released.',
+      title: 'Confirm the return. Job closed.',
       description:
-        'Once offloading is complete and the container is returned to the terminal, the remaining 70% is released to the trucker automatically.',
+        "The driver uploads proof of delivery and returns the empty container to the terminal. Confirm the return in the app and the remaining 70% is released to the trucker. If you don't respond in time, it's released automatically.",
       icon: CircleDollarSign,
     },
   ],
   truckers: [
     {
-      title: 'Register as individual or company',
+      title: 'Sign up as an owner-driver or a company',
       description:
-        'Complete verification with your NIN, driver licence, truck registration and roadworthiness certificate. Companies also need their CAC certificate and director ID.',
+        'Owner-drivers sign up in the Trukkas app with their NIN and BVN, driver\'s licence and proof of address. Trucking companies register on the web dashboard with their CAC certificate, TIN certificate and Goods-in-Transit insurance. Our team reviews every account.',
       icon: User,
     },
     {
-      title: 'Register and get your trucks approved',
+      title: 'Add your trucks',
       description:
-        'Register each truck with its plate number, year, make and model. Attach roadworthiness certificates so our team can approve each truck individually.',
+        'Add each truck with its plate number, year and vehicle type. Our team reviews every truck before it can be used on a job.',
       icon: Truck,
     },
     {
       title: 'Invite your drivers',
       description:
-        'Generate invite codes for your drivers. They sign up, complete their own verification, and enter your code to join your company.',
+        'Companies send invite codes from the dashboard. Drivers download the app, verify their identity and licence, and enter your code to join your company.',
       icon: Users,
     },
     {
-      title: 'Go online and send offers',
+      title: 'Bid on jobs',
       description:
-        'Go online to start receiving job offers. Each one shows the route, cargo details and payout. Accept listed rates or submit a counter-offer.',
+        'Before you bid, see the route, cargo, number of trucks, the Trukkas recommended fare and the allowed bid range. Accept the listed fare or bid within the range. One bid covers the whole job, and jobs that need more than one truck are open to companies.',
       icon: Search,
     },
     {
-      title: 'Assign your driver get paid immediately',
+      title: 'Assign your drivers',
       description:
-        'Assign a driver and truck to the job. As soon as the assignment is confirmed, 30% of the job value is credited to your wallet.',
-      icon: User,
+        'When your offer is accepted, assign a driver and truck to each container, and choose a lead driver on multi-truck jobs. You can do it all from your phone.',
+      icon: Users,
     },
     {
-      title: 'Execute the job',
+      title: 'Pick up and receive 30%',
       description:
-        'Head to the pickup terminal, review shipping documents and capture proof before departing. At delivery, the forwarder shares an unlock code.',
-      icon: Truck,
+        'The driver checks the documents at the terminal and confirms pickup in the app. 30% of the fare lands in your wallet straight away to cover fuel and port costs.',
+      icon: Lock,
     },
     {
-      title: 'Confirm offloading and return container',
+      title: 'Deliver and return the container',
       description:
-        'Confirm offloading in the app once everything is unloaded. The container is then returned to the terminal and the return is logged.',
+        'At delivery, the forwarder shares an unlock code to start offloading. The driver uploads proof of delivery, then returns the empty container to the terminal.',
       icon: FileText,
     },
     {
-      title: 'Final payment to your wallet.',
+      title: 'Final payment to your wallet',
       description:
-        'The remaining 70% is credited to your Trukkas wallet automatically once the job closes. Withdraw to your bank account whenever you are ready.',
+        'Once the forwarder confirms the return, or the confirmation window passes, the remaining 70% is credited to your wallet. Late deliveries can reduce it. Withdraw to your bank account whenever you are ready.',
       icon: CircleDollarSign,
     },
   ],
@@ -314,8 +314,8 @@ function AppDownloadSection() {
           The freight marketplace in your pocket.
         </h2>
         <p className="mt-5 max-w-[580px] text-[13px] font-medium leading-6 text-white/90 md:text-[15px]">
-          Request trucks, track jobs, manage documents, confirm deliveries - all
-          from one app. Available on iOS and Android.
+          Forwarders post and track jobs, and drivers run every trip, from one
+          app on iOS and Android. Trucking companies manage their fleet on the web.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />

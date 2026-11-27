@@ -18,7 +18,7 @@ const trustSteps = [
     number: '01',
     title: 'Everyone on the platform has been checked.',
     description:
-      'Every trucker and driver verifies their identity, licence and truck before going live. Each vehicle is individually reviewed. Drivers must be linked to a registered company before they can accept a job. Every account is reviewed by our ops team. Nothing goes live automatically.',
+      'Every trucker and driver verifies their NIN, BVN, licence and address before going live. Trucking companies are checked against their CAC, TIN and Goods-in-Transit insurance, and every truck is reviewed individually by our ops team. Company drivers can only work once their company has invited them.',
     image: safetyVerificationCard,
     imageFirst: true,
   },
@@ -26,7 +26,7 @@ const trustSteps = [
     number: '02',
     title: 'Your money is held until the job is actually done.',
     description:
-      'When you accept an offer, your full payment goes into escrow. 30% releases to get your driver moving. The remaining 70% stays locked until you confirm offloading is complete and the container is returned. The terms are clear before you ever confirm a job.',
+      'You fund the job into escrow before it goes out for offers. 30% is released when the driver picks up your cargo. The remaining 70% stays locked until the container is returned and you confirm it. If there is a dispute, the payment is frozen until it is resolved.',
     image: safetyEscrowCard,
     imageFirst: false,
   },
@@ -34,7 +34,7 @@ const trustSteps = [
     number: '03',
     title: 'No truck moves on bad paperwork.',
     description:
-      'Your TDO and Terminal Exit Note are reviewed before any driver is dispatched. If a document fails review, you get a specific reason and can fix it without starting over. At the pickup terminal, the driver confirms documents in-app before touching the cargo.',
+      'Your TDO, Terminal Exit Note and Customs Gate Pass are reviewed before your job goes live. If a document fails review, you get a specific reason and can replace just that document. At the pickup terminal, the driver confirms the documents in the app before touching the cargo.',
     image: safetyDocumentsCard,
     imageFirst: true,
   },
@@ -42,7 +42,7 @@ const trustSteps = [
     number: '04',
     title: 'Visibility from the port gate to your door.',
     description:
-      'Track your cargo on live GPS from the moment the truck leaves the terminal. The driver photographs the loaded container at pickup. At delivery, your unlock code starts offloading. Every step is logged. Drivers who go dark lose standing for future jobs.',
+      'Follow your cargo on a live map from pickup to delivery. Every stage is logged and timestamped. At delivery, your unlock code starts offloading, and the driver uploads proof of delivery before returning the container. Late deliveries are deducted from the trucker\'s final payment.',
     image: safetyProgressCard,
     imageFirst: false,
   },
@@ -66,7 +66,7 @@ function HeroSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: 'easeOut' }}
       >
-        <Eyebrow>For truckers</Eyebrow>
+        <Eyebrow>Safety &amp; trust</Eyebrow>
         <h1 className="mx-auto mt-6 max-w-[880px] text-[38px] font-bold leading-[0.98] tracking-[-0.02em] text-[#101010] md:text-[82px]">
           Trust isn&apos;t assumed.
           <br />
@@ -74,7 +74,7 @@ function HeroSection() {
         </h1>
         <p className="mx-auto mt-5 max-w-[560px] text-[12px] font-bold leading-5 text-[#151515] md:text-[15px] md:leading-6">
           Verified drivers. Escrowed payments. Logged movements. Accountability is
-          not a feature on Trukkas it is how the platform works.
+          not a feature on Trukkas. It is how the platform works.
         </p>
       </motion.div>
     </section>

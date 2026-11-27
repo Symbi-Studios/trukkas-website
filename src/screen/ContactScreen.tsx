@@ -31,7 +31,7 @@ const infoCards = [
   },
   {
     title: 'Based in Lagos',
-    body: ['11B Pelewura way, Airways Bus Stop, Apapa Lagos, Nigeria'],
+    body: ['11B Pelewura Way, Airways Bus Stop, Apapa, Lagos'],
     icon: MapPin,
   },
   {
@@ -65,8 +65,8 @@ function HeroSection() {
           Ready to move smarter?
         </h1>
         <p className="mx-auto mt-6 max-w-[670px] text-[13px] font-bold leading-5 text-[#151515] md:text-[18px] md:leading-7">
-          Download the app to post your first job or register your fleet. Send us a
-          message and we will get back to you within a business day.
+          Download the app to post your first job, or register your trucking company
+          on the web. Send us a message and we will get back to you within a business day.
         </p>
       </motion.div>
     </section>
