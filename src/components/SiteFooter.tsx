@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import logoFooter from '../assets/trukkas-logo-footer.png'
 import { imageSrc } from '../lib/assets'
+import { companyLoginUrl } from '../lib/links'
 
 const footerLinks = {
   Platform: [
@@ -9,6 +10,7 @@ const footerLinks = {
     { label: 'For Truckers', href: '/for-truckers' },
     { label: 'Safety & Trust', href: '/safety-and-trust' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Company dashboard', href: companyLoginUrl },
   ],
   Legal: [
     { label: 'Privacy Policy', href: '/privacy-policy' },

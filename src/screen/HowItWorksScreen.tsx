@@ -16,6 +16,7 @@ import { type ComponentType, useMemo, useState } from 'react'
 import GeneralNav from '../components/GeneralNav'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
+import { companySignupUrl } from '../lib/links'
 import { imageSrc, type ImageAsset } from '../lib/assets'
 import appStoreButton from '../assets/app-store-button-tight.png'
 import orderPhoneImage from '../assets/iphone-order-details.png'
@@ -315,7 +316,8 @@ function AppDownloadSection() {
         </h2>
         <p className="mt-5 max-w-[580px] text-[13px] font-medium leading-6 text-white/90 md:text-[15px]">
           Forwarders post and track jobs, and drivers run every trip, from one
-          app on iOS and Android. Trucking companies manage their fleet on the web.
+          app on iOS and Android. Trucking companies manage their fleet{' '}
+          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />

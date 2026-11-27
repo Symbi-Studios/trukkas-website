@@ -10,6 +10,7 @@ import {
 import GeneralNav from '../components/GeneralNav'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
+import { companySignupUrl } from '../lib/links'
 import { imageSrc, type ImageAsset } from '../lib/assets'
 import appStoreButton from '../assets/app-store-button-tight.png'
 import heroBottomBar from '../assets/hero-bottom-bar.png'
@@ -427,7 +428,8 @@ function AppSection() {
         </h2>
         <p className="mx-auto mt-6 max-w-[500px] text-[15px] font-medium leading-7 text-cool-700">
           Forwarders post and track jobs, and drivers run every trip, from one
-          app on iOS and Android. Trucking companies manage their fleet on the web.
+          app on iOS and Android. Trucking companies manage their fleet{' '}
+          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 md:gap-3">
           <StoreBadge

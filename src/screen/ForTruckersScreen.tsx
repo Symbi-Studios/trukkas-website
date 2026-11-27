@@ -12,6 +12,7 @@ import { type ComponentType, useRef } from 'react'
 import GeneralNav from '../components/GeneralNav'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
+import { companySignupUrl } from '../lib/links'
 import { imageSrc, type ImageAsset } from '../lib/assets'
 import appStoreButton from '../assets/app-store-button-tight.png'
 import playStoreButton from '../assets/play-store-button-tight.png'
@@ -65,6 +66,7 @@ const accountTypes: Array<{
   title: string
   description: string
   icon: IconType
+  link?: { label: string; href: string }
 }> = [
   {
     title: 'Individual Owner-Driver',
@@ -77,6 +79,7 @@ const accountTypes: Array<{
     description:
       'Run your fleet from the web dashboard. Bid on jobs of any size, invite drivers, assign each container and track every trip. All earnings go into one company wallet.',
     icon: Building2,
+    link: { label: 'Register your company', href: companySignupUrl },
   },
 ]
 
@@ -261,6 +264,14 @@ function GetStartedSection() {
                 <p className="mt-5 max-w-[560px] text-[13px] font-medium leading-6 text-cool-700 md:text-[15px] md:leading-7">
                   {card.description}
                 </p>
+                {card.link && (
+                  <a
+                    href={card.link.href}
+                    className="focus-ring mt-7 inline-flex h-10 items-center gap-2 rounded-[5px] bg-trukkas-blue px-4 text-[12px] font-bold text-white shadow-button transition hover:-translate-y-0.5"
+                  >
+                    {card.link.label} <ArrowRight size={15} />
+                  </a>
+                )}
               </motion.article>
             )
           })}
@@ -359,7 +370,8 @@ function AppDownloadSection() {
         </h2>
         <p className="mt-5 max-w-[340px] text-[13px] font-medium leading-6 text-white/90">
           Forwarders post and track jobs, and drivers run every trip, from one
-          app on iOS and Android. Trucking companies manage their fleet on the web.
+          app on iOS and Android. Trucking companies manage their fleet{' '}
+          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />
