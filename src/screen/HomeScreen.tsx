@@ -14,13 +14,13 @@ import { companySignupUrl } from '../lib/links'
 import { imageSrc, type ImageAsset } from '../lib/assets'
 import appStoreButton from '../assets/app-store-button-tight.png'
 import heroBottomBar from '../assets/hero-bottom-bar.png'
-import driverCardImage from '../assets/hero-driver-card.png'
-import documentsCardImage from '../assets/hero-documents-card.png'
-import howDocumentsCard from '../assets/how-documents-card.png'
-import howEscrowCard from '../assets/how-escrow-card.png'
-import howTimelineCard from '../assets/how-timeline-card.png'
+import activeJobCardImage from '../assets/hero-active-job-card.png'
+import escrowTimelineCardImage from '../assets/hero-escrow-timeline-card.png'
+import stepDocumentsCard from '../assets/step-documents-card.png'
+import stepBidCard from '../assets/step-bid-card.png'
+import stepTrackingCard from '../assets/step-tracking-card.png'
 import containersImage from '../assets/trukkas-containers-fit.png'
-import phoneImage from '../assets/iphone-request.png'
+import phoneImage from '../assets/app-home-phone.png'
 import playStoreButton from '../assets/play-store-button-tight.png'
 import truckSunset from '../assets/truck-sunset.png'
 import truckField from '../assets/truck-field.png'
@@ -30,19 +30,19 @@ const steps = [
     title: 'Submit your job.',
     description:
       'Enter your pickup, destination and cargo, and upload the TDO, Terminal Exit Note and Customs Gate Pass. Your TDO must be at least 24 hours away. Our ops team reviews every document before your job goes live.',
-    image: howDocumentsCard,
+    image: stepDocumentsCard,
   },
   {
     title: 'Set your price. Pick your trucker.',
     description:
       'Start from the Trukkas recommended fare and fund the job into escrow. Verified truckers send offers with their price and rating, and you accept the one that works.',
-    image: howEscrowCard,
+    image: stepBidCard,
   },
   {
     title: 'Track it. Confirm it. Done.',
     description:
       'Follow your cargo on a live map. The trucker gets 30% at pickup. At delivery, share your unlock code to start offloading, then confirm the container is returned to release the final 70%.',
-    image: howTimelineCard,
+    image: stepTrackingCard,
   },
 ]
 
@@ -121,18 +121,18 @@ function HeroSection() {
         >
           <img
             src={imageSrc(phoneImage)}
-            alt="Trukkas mobile app requesting a cargo truck"
+            alt="Trukkas forwarder app home screen with wallet balance and an active job in transit"
             className="absolute left-1/2 top-0 w-[292px] max-w-[82vw] -translate-x-1/2 sm:w-[330px] md:w-[440px] lg:w-[510px]"
           />
           <img
-            src={imageSrc(driverCardImage)}
+            src={imageSrc(activeJobCardImage)}
             alt=""
             className="absolute left-[-76px] top-[132px] w-[225px] drop-shadow-2xl md:left-[4%] md:top-[168px] md:w-[285px] lg:top-[185px] lg:w-[340px]"
           />
           <img
-            src={imageSrc(documentsCardImage)}
+            src={imageSrc(escrowTimelineCardImage)}
             alt=""
-            className="absolute right-[-150px] top-[58px] w-[260px] drop-shadow-2xl md:right-[-70px] md:top-[178px] md:w-[330px] lg:right-[2%] lg:top-[235px] lg:w-[360px] xl:w-[420px]"
+            className="absolute right-[-150px] top-[58px] w-[260px] drop-shadow-2xl md:right-[-70px] md:top-[110px] md:w-[300px] lg:right-[2%] lg:top-[100px] lg:w-[360px] xl:w-[400px]"
           />
         </motion.div>
       </div>
@@ -261,7 +261,7 @@ function HowItWorksSection() {
               <img
                   src={imageSrc(step.image)}
                 alt=""
-                className="w-full rounded-[10px] drop-shadow-[0_18px_38px_rgb(0_0_0/0.08)]"
+                className="aspect-[466/368] w-full rounded-[10px] object-contain drop-shadow-[0_18px_38px_rgb(0_0_0/0.08)]"
               />
               <h3 className="mt-6 text-[22px] font-bold tracking-[-0.01em] text-[#111111] md:mt-7 md:text-[24px]">
                 {step.title}

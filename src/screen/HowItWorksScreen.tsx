@@ -19,7 +19,7 @@ import SiteFooter from '../components/SiteFooter'
 import { companySignupUrl } from '../lib/links'
 import { imageSrc, type ImageAsset } from '../lib/assets'
 import appStoreButton from '../assets/app-store-button-tight.png'
-import orderPhoneImage from '../assets/iphone-order-details.png'
+import orderPhoneImage from '../assets/app-trip-phone.png'
 import playStoreButton from '../assets/play-store-button-tight.png'
 import truckSunset from '../assets/truck-sunset.png'
 
@@ -167,7 +167,7 @@ function HeroSection() {
         >
           <img
             src={imageSrc(orderPhoneImage)}
-            alt="Trukkas app order details screen showing driver arrival progress"
+            alt="Trukkas app trip details screen showing a job in transit"
             className="absolute left-1/2 top-0 w-[300px] -translate-x-1/2 md:w-[470px]"
           />
           <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgb(238_239_234/0),#eeefea_82%)] md:h-48" />
