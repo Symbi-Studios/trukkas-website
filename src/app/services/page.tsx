@@ -1,8 +1,8 @@
-import ServicesScreen from '../../screen/ServicesScreen'
-import { routeMetadata } from '../../lib/seo'
+import { notFound } from 'next/navigation'
 
-export const metadata = routeMetadata('/services')
-
+// Hidden until the real page is designed. ServicesScreen and its SEO entry in
+// lib/seo.ts are kept; to re-enable, render <ServicesScreen /> here, restore
+// `export const metadata = routeMetadata('/services')`, and drop `hidden` in seo.ts.
 export default function ServicesPage() {
-  return <ServicesScreen />
+  notFound()
 }

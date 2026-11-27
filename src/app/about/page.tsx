@@ -1,8 +1,8 @@
-import AboutScreen from '../../screen/AboutScreen'
-import { routeMetadata } from '../../lib/seo'
+import { notFound } from 'next/navigation'
 
-export const metadata = routeMetadata('/about')
-
+// Hidden until the real page is designed. AboutScreen and its SEO entry in
+// lib/seo.ts are kept; to re-enable, render <AboutScreen /> here, restore
+// `export const metadata = routeMetadata('/about')`, and drop `hidden` in seo.ts.
 export default function AboutPage() {
-  return <AboutScreen />
+  notFound()
 }
