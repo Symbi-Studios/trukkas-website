@@ -22,7 +22,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`${divider ? 'border-t border-line' : ''} ${className}`}>
-      <div className={`container-shell relative border-x border-line ${innerClassName}`}>{children}</div>
+      <div className={`container-shell max-md:w-full max-md:border-x-0 relative border-x border-line ${innerClassName}`}>{children}</div>
     </section>
   )
 }
@@ -42,7 +42,7 @@ export function SectionHeader({
   return (
     <div className="grid gap-8 px-6 pb-12 pt-20 md:grid-cols-[1fr_auto] md:items-end md:px-12 md:pb-16 md:pt-28">
       <Reveal className="relative">
-        <span aria-hidden="true" className="absolute -left-[25px] top-[0.3em] h-[1.05em] w-0.5 bg-trukkas-blue text-[34px] md:-left-[49px] md:text-[46px]" />
+        <span aria-hidden="true" className="absolute -left-[49px] top-[0.3em] hidden h-[1.05em] w-0.5 bg-trukkas-blue text-[46px] md:block" />
         <h2 className="text-balance max-w-[780px] text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-ink md:text-[46px]">
           {lead}
           {rest && <span className="text-muted"> {rest}</span>}

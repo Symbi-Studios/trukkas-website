@@ -86,7 +86,7 @@ function SiteFooter() {
 
   return (
     <footer ref={footerRef} id="contact" className="overflow-hidden bg-[#000036] text-white">
-      <div className="container-shell border-x border-white/10 px-6 pt-20 md:px-12 md:pt-32">
+      <div className="container-shell max-md:w-full max-md:border-x-0 border-x border-white/10 px-6 pt-20 md:px-12 md:pt-32">
         <div className="grid gap-10 pb-16 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-16 md:pb-24">
           <WordReveal
             text={'Move your next\ncontainer with Trukkas.'}
