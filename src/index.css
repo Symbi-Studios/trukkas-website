@@ -83,8 +83,14 @@
 
 @layer components {
   .container-shell {
-    width: min(100% - 32px, 1200px);
+    width: min(100% - 48px, 1200px);
     margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .container-shell {
+      width: min(100% - 32px, 1200px);
+    }
   }
 
   .landing-shell {

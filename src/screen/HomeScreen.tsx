@@ -134,7 +134,7 @@ function HeroSection() {
         </div>
 
         <div className="relative z-10 h-[460px] md:h-auto">
-          <div className="absolute bottom-[-150px] left-1/2 w-[300px] -translate-x-1/2 sm:w-[340px] md:bottom-[-120px] md:w-[400px] lg:w-[440px]">
+          <div className="absolute bottom-[-150px] left-1/2 w-[300px] -translate-x-1/2 sm:w-[340px] md:bottom-[-120px] md:w-[320px] lg:w-[400px] xl:w-[440px]">
             <motion.div style={still ? undefined : { y: phoneY }}>
               <motion.img
                 src={imageSrc(phoneImage)}
@@ -148,7 +148,7 @@ function HeroSection() {
           </div>
           <motion.div
             style={still ? undefined : { y: leftCardY }}
-            className="absolute bottom-[60px] left-[-12px] w-[200px] sm:w-[240px] md:bottom-[150px] md:left-[-50px] md:w-[270px] lg:w-[300px]"
+            className="absolute bottom-[60px] left-[-12px] w-[200px] sm:w-[240px] md:bottom-[150px] md:left-[-30px] md:w-[230px] lg:left-[-50px] lg:w-[300px]"
           >
             <motion.img
               src={imageSrc(activeJobCardImage)}
@@ -161,7 +161,7 @@ function HeroSection() {
           </motion.div>
           <motion.div
             style={still ? undefined : { y: rightCardY }}
-            className="absolute right-[-12px] top-[30px] w-[210px] sm:w-[250px] md:right-[-40px] md:top-[200px] md:w-[290px] lg:w-[320px]"
+            className="absolute right-[-12px] top-[30px] w-[210px] sm:w-[250px] md:right-[-20px] md:top-[200px] md:w-[250px] lg:right-[-40px] lg:w-[320px]"
           >
             <motion.img
               src={imageSrc(escrowTimelineCardImage)}
@@ -181,7 +181,7 @@ function HeroSection() {
 function Ticker() {
   return (
     <div className="relative z-20 border-b border-line bg-white">
-      <div className="container-shell flex items-center border-x border-line">
+      <div className="container-shell max-md:w-full max-md:border-x-0 flex items-center border-x border-line">
         <p className="hidden shrink-0 border-r border-line px-6 py-5 text-[14px] font-bold text-ink md:block md:px-8">
           Built for Lagos freight
         </p>
@@ -233,18 +233,18 @@ function HowItWorksSection() {
 function FactsSection() {
   return (
     <Section>
-      <div className="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x">
+      <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-line">
         {facts.map(({ value, label, icon: Icon }, index) => (
           <Reveal
             key={value}
             delay={index * 0.06}
-            className={`px-6 py-10 md:px-10 md:py-14 ${index % 2 === 1 ? 'sm:border-l sm:border-line md:border-l-0' : ''} ${
-              index > 1 ? 'sm:border-t sm:border-line md:border-t-0' : ''
+            className={`px-6 py-9 md:px-10 md:py-14 ${index % 2 === 1 ? 'border-l border-line md:border-l-0' : ''} ${
+              index > 1 ? 'border-t border-line md:border-t-0' : ''
             }`}
           >
             <Icon size={20} className="text-trukkas-blue" />
-            <p className="mt-8 font-display text-[56px] uppercase leading-none text-ink md:text-[64px]">{value}</p>
-            <p className="mt-3 max-w-[220px] text-[15px] leading-6 text-muted">{label}</p>
+            <p className="mt-6 font-display text-[44px] uppercase leading-none text-ink md:mt-8 md:text-[64px]">{value}</p>
+            <p className="mt-3 max-w-[220px] text-[14px] leading-5 text-muted md:text-[15px] md:leading-6">{label}</p>
           </Reveal>
         ))}
       </div>

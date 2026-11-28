@@ -188,7 +188,7 @@ function Timeline({ audience }: { audience: Audience }) {
           <motion.span
             aria-hidden="true"
             style={{ scaleY: still ? 1 : progress }}
-            className="absolute -left-[25px] top-0 h-full w-0.5 origin-top bg-trukkas-blue md:-left-[49px]"
+            className="absolute -left-[49px] top-0 hidden h-full w-0.5 origin-top bg-trukkas-blue md:block"
           />
           {steps.map((step, index) => {
             const Icon = step.icon
