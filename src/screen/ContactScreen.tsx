@@ -1,22 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import {
-  ChevronDown,
-  Clock3,
-  Mail,
-  MapPin,
-  Send,
-} from 'lucide-react'
+import { ChevronDown, Clock3, Mail, MapPin, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
-import GeneralNav from '../components/GeneralNav'
+import GetTheApp from '../components/GetTheApp'
+import { PageHero, Section } from '../components/layout/Frame'
+import { Reveal } from '../components/motion/Reveal'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
-import { companySignupUrl } from '../lib/links'
-import { imageSrc, type ImageAsset } from '../lib/assets'
-import appStoreButton from '../assets/app-store-button-tight.png'
-import playStoreButton from '../assets/play-store-button-tight.png'
-import truckSunset from '../assets/truck-sunset.png'
 
 const web3FormsAccessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY as
   | string
@@ -44,36 +35,6 @@ const infoCards = [
   },
 ]
 
-function BluePill({ children }: { children: string }) {
-  return (
-    <span className="inline-flex w-fit rounded-full bg-trukkas-blue/10 px-3 py-1.5 text-[9px] font-bold text-trukkas-blue md:text-[11px]">
-      {children}
-    </span>
-  )
-}
-
-function HeroSection() {
-  return (
-    <section className="bg-trukkas-bg-alt pb-20 pt-24 md:pb-40 md:pt-[210px]">
-      <motion.div
-        className="container-shell text-center"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
-      >
-        <BluePill>Get started</BluePill>
-        <h1 className="mx-auto mt-6 max-w-[700px] text-[42px] font-bold leading-[0.98] tracking-[-0.02em] text-[#101010] md:text-[86px]">
-          Ready to move smarter?
-        </h1>
-        <p className="mx-auto mt-6 max-w-[670px] text-[13px] font-bold leading-5 text-[#151515] md:text-[18px] md:leading-7">
-          Download the app to post your first job, or register your trucking company{' '}
-          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>. Send us a message and we will get back to you within a business day.
-        </p>
-      </motion.div>
-    </section>
-  )
-}
-
 function TextInput({
   label,
   name,
@@ -86,14 +47,14 @@ function TextInput({
   type?: string
 }) {
   return (
-    <label className="grid gap-2 text-[13px] font-bold text-[#101010]">
+    <label className="grid gap-2 text-[14px] font-bold text-ink">
       {label}
       <input
         name={name}
         type={type}
         placeholder={placeholder}
         required
-        className="h-12 rounded-[6px] border border-cool-400 bg-white px-4 text-[14px] font-medium text-[#101010] outline-none transition placeholder:text-cool-600 focus:border-trukkas-blue"
+        className="h-12 rounded-[10px] border border-line bg-white px-4 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-trukkas-blue focus:ring-4 focus:ring-trukkas-blue/10"
       />
     </label>
   )
@@ -154,19 +115,15 @@ function ContactForm() {
 
   return (
     <motion.form
-      className="rounded-[22px] bg-white p-8 shadow-[0_20px_55px_rgb(0_0_0/0.10)] md:p-9"
-      initial={{ opacity: 0, y: 30 }}
+      className="px-6 py-12 md:px-12 md:py-16"
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       onSubmit={handleSubmit}
     >
-      <h2 className="text-[31px] font-bold leading-tight tracking-[-0.01em] text-[#101010] md:text-[36px]">
-        Send us a message
-      </h2>
-      <p className="mt-5 text-[15px] font-bold leading-6 text-cool-700 md:text-[17px]">
-        We respond to every message within one business day.
-      </p>
+      <h2 className="text-[28px] font-bold tracking-[-0.025em] text-ink md:text-[32px]">Send us a message</h2>
+      <p className="mt-2 text-[16px] leading-7 text-muted">We reply to every message within one business day.</p>
 
       <div className="mt-8 grid gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -186,14 +143,14 @@ function ContactForm() {
           type="tel"
         />
 
-        <label className="grid gap-2 text-[13px] font-bold text-[#101010]">
+        <label className="grid gap-2 text-[14px] font-bold text-ink">
           I am a...
           <span className="relative">
             <select
               name="role"
               defaultValue=""
               required
-              className="h-12 w-full appearance-none rounded-[6px] border border-cool-500 bg-white px-4 pr-11 text-[14px] font-medium text-cool-700 outline-none transition focus:border-trukkas-blue"
+              className="h-12 w-full appearance-none rounded-[10px] border border-line bg-white px-4 pr-11 text-[15px] text-ink outline-none transition focus:border-trukkas-blue focus:ring-4 focus:ring-trukkas-blue/10"
             >
               <option value="" disabled>
                 Select your role
@@ -204,25 +161,25 @@ function ContactForm() {
               <option>Other</option>
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#101010]"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted"
               size={18}
             />
           </span>
         </label>
 
-        <label className="grid gap-2 text-[13px] font-bold text-[#101010]">
+        <label className="grid gap-2 text-[14px] font-bold text-ink">
           Message
           <textarea
             name="message"
             placeholder="Tell us what you need"
             required
-            className="min-h-[122px] resize-none rounded-[6px] border border-cool-400 bg-white px-4 py-4 text-[14px] font-medium text-[#101010] outline-none transition placeholder:text-cool-600 focus:border-trukkas-blue"
+            className="min-h-[140px] resize-none rounded-[10px] border border-line bg-white px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-trukkas-blue focus:ring-4 focus:ring-trukkas-blue/10"
           />
         </label>
 
         {statusMessage && (
           <p
-            className={`rounded-[6px] px-4 py-3 text-[13px] font-bold ${
+            className={`rounded-[10px] px-4 py-3 text-[14px] font-bold ${
               submitState === 'success'
                 ? 'bg-success/10 text-success'
                 : 'bg-error/10 text-error'
@@ -236,147 +193,59 @@ function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="focus-ring mt-1 inline-flex h-12 items-center justify-center gap-3 rounded-[6px] bg-trukkas-blue px-5 text-[14px] font-bold text-white shadow-[0_14px_28px_rgb(2_65_232/0.25)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+          className="focus-ring mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-trukkas-blue px-5 text-[15px] font-bold text-white transition-colors hover:bg-[#0136c4] disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {isSubmitting ? 'Sending...' : 'Send message'} <Send size={20} />
+          {isSubmitting ? 'Sending...' : 'Send message'} <Send size={17} />
         </button>
       </div>
     </motion.form>
   )
 }
 
-function StoreBadge({
-  href,
-  image,
-  label,
-}: {
-  href: string
-  image: ImageAsset
-  label: string
-}) {
+function ContactDetails() {
   return (
-    <a
-      href={href}
-      aria-label={label}
-      className="focus-ring inline-flex h-12 w-[159px] items-center justify-center rounded-[6px] transition hover:-translate-y-0.5"
-    >
-      <img src={imageSrc(image)} alt={label} className="h-full w-full rounded-[6px]" />
-    </a>
-  )
-}
-
-function AppCard() {
-  return (
-    <motion.article
-      id="get-the-app"
-      className="rounded-[20px] bg-trukkas-dark-blue p-8 text-white md:p-9"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, ease: 'easeOut' }}
-    >
-      <h2 className="text-[31px] font-bold leading-tight tracking-[-0.01em] md:text-[36px]">
-        Available on iOS & Android
-      </h2>
-      <p className="mt-6 max-w-[560px] text-[15px] font-medium leading-6 text-white/80 md:text-[17px] md:leading-7">
-        Post jobs, compare offers, track your cargo live and manage payments from
-        one place.
-      </p>
-      <div className="mt-7 flex flex-wrap gap-3">
-        <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />
-        <StoreBadge href="#contact" image={playStoreButton} label="Download on the Play Store" />
-      </div>
-    </motion.article>
-  )
-}
-
-function InfoCard({
-  title,
-  body,
-  icon: Icon,
-}: {
-  title: string
-  body: string[]
-  icon: typeof Mail
-}) {
-  return (
-    <motion.article
-      className="flex gap-6 rounded-[20px] bg-white p-8 shadow-[0_18px_45px_rgb(0_0_0/0.08)]"
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
-      <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-trukkas-blue/10 text-trukkas-blue">
-        <Icon size={22} />
-      </span>
-      <div>
-        <h3 className="text-[20px] font-bold leading-tight text-[#101010]">{title}</h3>
-        <div className="mt-3 grid gap-1 text-[14px] font-medium leading-6 text-cool-700 md:text-[16px]">
-          {body.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-      </div>
-    </motion.article>
-  )
-}
-
-function ContactDetailsSection() {
-  return (
-    <section className="bg-trukkas-bg-alt pb-20 md:pb-36">
-      <div className="container-shell grid gap-8 md:grid-cols-[0.95fr_1fr] md:items-start md:gap-16">
-        <ContactForm />
-        <div className="grid gap-7">
-          <AppCard />
-          {infoCards.map((card) => (
-            <InfoCard key={card.title} {...card} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function AppDownloadSection() {
-  return (
-    <section className="relative min-h-[470px] overflow-hidden bg-trukkas-dark-blue md:hidden">
-      <img
-        src={imageSrc(truckSunset)}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_54/0.16),rgb(0_0_54/0.38))]" />
-      <div className="container-shell relative z-10 flex min-h-[470px] flex-col items-center justify-center px-2 py-18 text-center text-white">
-        <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-          Get the app
-        </span>
-        <h2 className="mt-6 max-w-[360px] text-[39px] font-bold leading-[1.02] tracking-[-0.02em]">
-          The freight marketplace in your pocket.
-        </h2>
-        <p className="mt-5 max-w-[340px] text-[13px] font-medium leading-6 text-white/90">
-          Request trucks, track jobs, manage documents, confirm deliveries - all
-          from one app. Available on iOS and Android.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />
-          <StoreBadge href="#contact" image={playStoreButton} label="Download on the Play Store" />
-        </div>
-      </div>
-    </section>
+    <div className="border-t border-line md:border-l md:border-t-0">
+      {infoCards.map(({ title, body, icon: Icon }, index) => (
+        <Reveal key={title} delay={index * 0.06} className="flex gap-5 border-b border-line px-6 py-10 last:border-b-0 md:px-12">
+          <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-surface text-trukkas-blue ring-1 ring-inset ring-line">
+            <Icon size={19} />
+          </span>
+          <div>
+            <h3 className="text-[18px] font-bold text-ink">{title}</h3>
+            <div className="mt-2 grid gap-1 text-[16px] leading-7 text-muted">
+              {body.map((line) =>
+                line.includes('@') ? (
+                  <a key={line} href={`mailto:${line}`} className="focus-ring w-fit rounded-[4px] transition-colors hover:text-ink">
+                    {line}
+                  </a>
+                ) : (
+                  <p key={line}>{line}</p>
+                ),
+              )}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
   )
 }
 
 function ContactScreen() {
   return (
     <PageTransition>
-      <div className="min-h-screen bg-trukkas-bg-alt">
-        <GeneralNav activeHref="/contact" />
-        <HeroSection />
-        <ContactDetailsSection />
-        <AppDownloadSection />
-        <SiteFooter />
-      </div>
+      <PageHero
+        eyebrow="Contact"
+        title={'Ready to move\nsmarter?'}
+        description="Download the app to post your first job, or register your trucking company on the web. For anything else, send us a message."
+      />
+      <Section>
+        <div className="grid md:grid-cols-[1.15fr_0.85fr]">
+          <ContactForm />
+          <ContactDetails />
+        </div>
+      </Section>
+      <GetTheApp />
+      <SiteFooter />
     </PageTransition>
   )
 }

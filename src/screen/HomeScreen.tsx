@@ -1,463 +1,301 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useTransform } from 'framer-motion'
 import {
   ArrowRight,
-  Check,
-  ChevronRight,
-  FileText,
+  BadgeCheck,
+  Clock3,
+  FileCheck2,
+  Lock,
+  MapPin,
+  ShieldCheck,
+  Truck,
+  Wallet,
 } from 'lucide-react'
-import GeneralNav from '../components/GeneralNav'
-import PageTransition from '../components/PageTransition'
-import SiteFooter from '../components/SiteFooter'
-import { companySignupUrl } from '../lib/links'
-import { imageSrc, type ImageAsset } from '../lib/assets'
-import appStoreButton from '../assets/app-store-button-tight.png'
-import heroBottomBar from '../assets/hero-bottom-bar.png'
+import { useRef } from 'react'
 import activeJobCardImage from '../assets/hero-active-job-card.png'
 import escrowTimelineCardImage from '../assets/hero-escrow-timeline-card.png'
-import stepDocumentsCard from '../assets/step-documents-card.png'
-import stepBidCard from '../assets/step-bid-card.png'
-import stepTrackingCard from '../assets/step-tracking-card.png'
-import containersImage from '../assets/trukkas-containers-fit.png'
 import phoneImage from '../assets/app-home-phone.png'
-import playStoreButton from '../assets/play-store-button-tight.png'
-import truckSunset from '../assets/truck-sunset.png'
+import stepBidCard from '../assets/step-bid-card.png'
+import stepDocumentsCard from '../assets/step-documents-card.png'
+import stepTrackingCard from '../assets/step-tracking-card.png'
 import truckField from '../assets/truck-field.png'
+import truckSunset from '../assets/truck-sunset.png'
+import GetTheApp from '../components/GetTheApp'
+import { ButtonLink, Card, Section, SectionHeader } from '../components/layout/Frame'
+import Marquee from '../components/motion/Marquee'
+import { easeOutExpo, Parallax, Reveal, WordReveal } from '../components/motion/Reveal'
+import SkyBackground from '../components/motion/SkyBackground'
+import { leavingTop, useViewportProgress } from '../components/motion/useViewportProgress'
+import PageTransition from '../components/PageTransition'
+import SiteFooter from '../components/SiteFooter'
+import { imageSrc } from '../lib/assets'
+
+const tickerItems = [
+  { icon: ShieldCheck, label: 'Escrow-backed on every job' },
+  { icon: FileCheck2, label: 'Documents reviewed before dispatch' },
+  { icon: MapPin, label: 'Live trip tracking' },
+  { icon: Wallet, label: '30% at pickup' },
+  { icon: BadgeCheck, label: 'Verified truckers and drivers' },
+  { icon: Truck, label: 'Multi-truck jobs, one bid' },
+  { icon: Clock3, label: '48 hours free time at delivery' },
+]
 
 const steps = [
   {
-    title: 'Submit your job.',
+    title: 'Submit your job',
     description:
-      'Enter your pickup, destination and cargo, and upload the TDO, Terminal Exit Note and Customs Gate Pass. Your TDO must be at least 24 hours away. Our ops team reviews every document before your job goes live.',
+      'Add pickup, destination and cargo, then upload the TDO, Terminal Exit Note and Customs Gate Pass. Our ops team reviews every document before your job goes live.',
     image: stepDocumentsCard,
   },
   {
-    title: 'Set your price. Pick your trucker.',
+    title: 'Set your price, pick your trucker',
     description:
       'Start from the Trukkas recommended fare and fund the job into escrow. Verified truckers send offers with their price and rating, and you accept the one that works.',
     image: stepBidCard,
   },
   {
-    title: 'Track it. Confirm it. Done.',
+    title: 'Track it, confirm it, done',
     description:
-      'Follow your cargo on a live map. The trucker gets 30% at pickup. At delivery, share your unlock code to start offloading, then confirm the container is returned to release the final 70%.',
+      'Follow your cargo live. The trucker gets 30% at pickup. Share your unlock code at delivery, then confirm the container is back to release the final 70%.',
     image: stepTrackingCard,
   },
 ]
 
+const facts = [
+  { value: '100%', label: 'of the fare held in escrow before offers open', icon: Lock },
+  { value: '3', label: 'documents reviewed before every job goes live', icon: FileCheck2 },
+  { value: '30%', label: 'paid to the trucker at pickup', icon: Wallet },
+  { value: '48 hrs', label: 'free time at delivery before demurrage', icon: Clock3 },
+]
+
+const audiences = [
+  {
+    label: 'For freight forwarders',
+    title: 'You set the job. We handle the rest.',
+    body: 'Post a job in minutes, set your price from our recommended fare and keep the money in escrow until your container is back.',
+    href: '/how-it-works',
+    button: 'See how it works',
+    image: truckSunset,
+  },
+  {
+    label: 'For truckers',
+    title: 'Earn more. Keep more.',
+    body: 'Bid on jobs that fit your fleet with the fare shown upfront. Get 30% at pickup and the rest once the container is returned.',
+    href: '/for-truckers',
+    button: 'For truckers',
+    image: truckField,
+  },
+]
+
 function HeroSection() {
+  const heroRef = useRef<HTMLElement>(null)
+  const progress = useViewportProgress(heroRef, leavingTop)
+  const phoneY = useTransform(progress, [0, 1], [0, -90])
+  const leftCardY = useTransform(progress, [0, 1], [0, -180])
+  const rightCardY = useTransform(progress, [0, 1], [0, -120])
+  const still = useReducedMotion()
+
   return (
-    <section className="landing-shell overflow-hidden rounded-[24px] bg-trukkas-light-blue">
-      <div className="relative h-[560px] overflow-hidden bg-[linear-gradient(180deg,#58bddf_0%,#b8e9f6_62%,#eef7f8_100%)] md:h-[calc(100svh-68px)] md:min-h-[760px] lg:min-h-[860px] xl:min-h-[920px]">
-        <GeneralNav />
+    <section ref={heroRef} className="relative overflow-hidden">
+      <SkyBackground cloudiness={0.6} />
 
-        <div className="relative z-20 mx-auto max-w-4xl px-5 pt-18 text-center md:px-6 md:pt-22">
-          <motion.div
-            className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[8px] font-bold text-success shadow-soft md:mb-6 md:px-4 md:py-1.5 md:text-[12px]"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-          >
-            <span className="size-2 rounded-full bg-success" />
-            Now operating in Lagos
-          </motion.div>
-
-          <motion.h1
-            className="mx-auto max-w-4xl text-[32px] font-bold leading-[1.02] tracking-[-0.02em] text-[#111111] sm:text-[44px] md:text-[76px] lg:text-[86px]"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08, duration: 0.6, ease: 'easeOut' }}
-          >
-            Move Goods.
-            <br />
-            Faster. Smarter.
-          </motion.h1>
-
-          <motion.p
-            className="mx-auto mt-4 max-w-[330px] text-[10px] font-bold leading-4 text-[#151515] md:mt-5 md:max-w-[590px] md:text-[16px] md:leading-7"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16, duration: 0.55 }}
-          >
-            Post a job in minutes, get offers from verified truckers, and follow
-            every step, from document approval to delivery.
-          </motion.p>
-
-          <motion.div
-            className="mt-5 flex items-center justify-center gap-3 sm:gap-4 md:mt-6"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.24, duration: 0.55 }}
-          >
-            <a
-              href="#get-the-app"
-              className="focus-ring inline-flex h-10 items-center gap-2 rounded-[5px] bg-trukkas-blue px-4 text-[12px] font-bold text-white shadow-[0px_4px_40px_0px_#0241E84D] transition hover:-translate-y-0.5 sm:px-6 md:h-11 md:text-[13px]"
-            >
-              Get the App <ArrowRight size={16} />
-            </a>
-            <a
-              href="#how-it-works"
-              className="focus-ring inline-flex h-10 items-center gap-2 rounded-[5px] bg-white px-4 text-[12px] font-bold text-trukkas-dark-blue shadow-[0px_4px_40px_0px_#0241E84D] transition hover:-translate-y-0.5 sm:px-6 md:h-11 md:text-[13px]"
-            >
-              How it works <ArrowRight size={16} />
-            </a>
-          </motion.div>
+      <div className="container-shell relative grid min-h-[840px] gap-10 pt-32 md:h-[100svh] md:max-h-[1000px] md:min-h-[820px] md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+        <div className="relative z-20 flex flex-col justify-center md:pb-10 md:pt-16">
+          <Reveal y={12} blur={false}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-[13px] font-medium text-ink backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-success" />
+              Now operating in Lagos
+            </span>
+          </Reveal>
+          <WordReveal
+            as="h1"
+            immediate
+            delay={0.1}
+            stagger={0.08}
+            text={'Move goods.\nFaster. Smarter.'}
+            className="mt-6 font-display text-[60px] uppercase leading-[0.92] text-ink sm:text-[80px] md:text-[84px] lg:text-[104px] xl:text-[116px]"
+          />
+          <Reveal delay={0.4} y={14}>
+            <p className="mt-6 max-w-[480px] text-[17px] leading-7 text-ink/75 md:text-[19px] md:leading-8">
+              Post a job in minutes, get offers from verified truckers, and follow every step from document approval
+              to delivery.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="#get-the-app">
+                Get the App
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </ButtonLink>
+              <ButtonLink href="#how-it-works" variant="secondary">
+                How it works
+              </ButtonLink>
+            </div>
+          </Reveal>
         </div>
 
-        <div className="absolute inset-x-0 bottom-[-22px] z-10 overflow-hidden md:bottom-[-36px] lg:bottom-[-44px]">
-          <img
-            src={imageSrc(containersImage)}
-            alt=""
-            className="mx-auto h-[190px] w-full object-cover object-bottom sm:h-[230px] md:h-auto md:w-full md:max-w-none"
-          />
+        <div className="relative z-10 h-[460px] md:h-auto">
+          <div className="absolute bottom-[-150px] left-1/2 w-[300px] -translate-x-1/2 sm:w-[340px] md:bottom-[-120px] md:w-[400px] lg:w-[440px]">
+            <motion.div style={still ? undefined : { y: phoneY }}>
+              <motion.img
+                src={imageSrc(phoneImage)}
+                alt="Trukkas forwarder app home screen with wallet balance and an active job in transit"
+                className="w-full"
+                initial={{ opacity: 0, y: 120 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 1.3, ease: easeOutExpo }}
+              />
+            </motion.div>
+          </div>
+          <motion.div
+            style={still ? undefined : { y: leftCardY }}
+            className="absolute bottom-[60px] left-[-12px] w-[200px] sm:w-[240px] md:bottom-[150px] md:left-[-50px] md:w-[270px] lg:w-[300px]"
+          >
+            <motion.img
+              src={imageSrc(activeJobCardImage)}
+              alt=""
+              className="animate-float w-full drop-shadow-xl"
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.7, duration: 1.2, ease: easeOutExpo }}
+            />
+          </motion.div>
+          <motion.div
+            style={still ? undefined : { y: rightCardY }}
+            className="absolute right-[-12px] top-[30px] w-[210px] sm:w-[250px] md:right-[-40px] md:top-[200px] md:w-[290px] lg:w-[320px]"
+          >
+            <motion.img
+              src={imageSrc(escrowTimelineCardImage)}
+              alt=""
+              className="animate-float w-full drop-shadow-xl [animation-delay:-3s]"
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.85, duration: 1.2, ease: easeOutExpo }}
+            />
+          </motion.div>
         </div>
-
-        <motion.div
-          className="absolute left-1/2 top-[290px] z-20 h-[280px] w-[min(1040px,calc(100%-20px))] -translate-x-1/2 sm:top-[325px] md:top-[480px] md:h-[430px] lg:top-[505px]"
-          initial={{ opacity: 0, y: 70, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.34, duration: 0.75, ease: 'easeOut' }}
-        >
-          <img
-            src={imageSrc(phoneImage)}
-            alt="Trukkas forwarder app home screen with wallet balance and an active job in transit"
-            className="absolute left-1/2 top-0 w-[292px] max-w-[82vw] -translate-x-1/2 sm:w-[330px] md:w-[440px] lg:w-[510px]"
-          />
-          <img
-            src={imageSrc(activeJobCardImage)}
-            alt=""
-            className="absolute left-[-76px] top-[132px] w-[225px] drop-shadow-2xl md:left-[4%] md:top-[168px] md:w-[285px] lg:top-[185px] lg:w-[340px]"
-          />
-          <img
-            src={imageSrc(escrowTimelineCardImage)}
-            alt=""
-            className="absolute right-[-150px] top-[58px] w-[260px] drop-shadow-2xl md:right-[-70px] md:top-[110px] md:w-[300px] lg:right-[2%] lg:top-[100px] lg:w-[360px] xl:w-[400px]"
-          />
-        </motion.div>
       </div>
-
-      <TrustTicker />
     </section>
   )
 }
 
-function TrustTicker() {
+function Ticker() {
   return (
-    <div
-      id="safety-and-trust"
-      className="h-[30px] overflow-hidden bg-trukkas-blue md:h-[46px]"
-    >
-      <img
-        src={imageSrc(heroBottomBar)}
-        alt=""
-        className="h-full w-full max-w-none object-cover object-left"
-      />
-    </div>
-  )
-}
-
-function DocumentsCard() {
-  const docs = [
-    ['TDO_Apapa_May14.pdf', 'Approved', 'success'],
-    ['Terminal_Exit_Note.pdf', 'Approved', 'success'],
-    ['Customs_Gate_Pass.pdf', 'Under review', 'review'],
-  ]
-
-  return (
-    <div className="grid gap-3">
-      {docs.map(([name, status, type]) => (
-        <div
-          key={name}
-          className="flex items-center justify-between rounded-[7px] bg-cool-100 px-4 py-3"
-        >
-          <div className="flex items-center gap-3">
-            <span
-              className={`grid size-7 place-items-center rounded-full ${
-                type === 'success'
-                  ? 'bg-success/10 text-success'
-                  : 'bg-trukkas-blue/10 text-trukkas-blue'
-              }`}
-            >
-              {type === 'success' ? <Check size={15} /> : <FileText size={14} />}
+    <div className="relative z-20 border-b border-line bg-white">
+      <div className="container-shell flex items-center border-x border-line">
+        <p className="hidden shrink-0 border-r border-line px-6 py-5 text-[14px] font-bold text-ink md:block md:px-8">
+          Built for Lagos freight
+        </p>
+        <Marquee duration={50} className="py-5">
+          {tickerItems.map(({ icon: Icon, label }) => (
+            <span key={label} className="flex items-center gap-2 px-6 text-[14px] text-muted md:px-8">
+              <Icon size={16} className="text-trukkas-blue" />
+              {label}
             </span>
-            <span className="text-[12px] font-bold text-trukkas-dark-blue">{name}</span>
-          </div>
-          <span
-            className={`rounded-full px-3 py-1 text-[9px] font-bold ${
-              type === 'success'
-                ? 'bg-success/10 text-success'
-                : 'bg-trukkas-blue/10 text-trukkas-blue'
-            }`}
-          >
-            {status}
-          </span>
-        </div>
-      ))}
+          ))}
+        </Marquee>
+      </div>
     </div>
   )
 }
 
 function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="bg-trukkas-bg-alt py-14 md:py-32">
-      <div className="container-shell">
-        <div className="grid gap-8 md:grid-cols-[1fr_0.55fr] md:items-start">
-          <div>
-            <span className="rounded-full bg-trukkas-blue/10 px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-              How it works
-            </span>
-            <h2 className="mt-6 max-w-[560px] text-[38px] font-bold leading-[1.02] tracking-[-0.02em] text-[#111111] md:mt-8 md:text-[64px]">
-              From request
-              <br />
-              to delivery.
-              <br />
-              No guesswork.
-            </h2>
-          </div>
-          <div className="pt-0 md:pt-18">
-            <p className="max-w-[340px] text-[13px] font-bold leading-5 text-trukkas-dark-blue md:text-[15px] md:leading-6">
-              Structured from the first request to the last kilometre. You stay
-              informed at every stage.
-            </p>
-            <a
-              href="#request-flow"
-              className="focus-ring mt-5 inline-flex h-8 items-center gap-2 rounded-[5px] border border-gray-400/70 bg-transparent px-3 text-[11px] font-bold text-trukkas-dark-blue transition hover:-translate-y-0.5 md:mt-6 md:h-10 md:px-4 md:text-[12px]"
-            >
-              See full flow <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
-
-        <div
-          id="request-flow"
-          className="relative mt-13 grid gap-10 md:mt-24 md:grid-cols-3 md:gap-9"
-        >
-          {steps.map((step, index) => (
-            <motion.article
-              key={step.title}
-              className="relative pl-8 md:pl-0"
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ delay: index * 0.08, duration: 0.55, ease: 'easeOut' }}
-            >
-              <div className="mb-5 hidden items-center gap-3 md:flex">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-trukkas-blue text-[15px] font-bold text-white">
-                  {index + 1}
-                </span>
-                <span className="h-px flex-1 bg-trukkas-blue/45" />
+    <Section id="how-it-works" divider={false}>
+      <SectionHeader
+        lead="From request to delivery."
+        rest="Every step is reviewed, escrowed and tracked."
+        action={
+          <ButtonLink href="/how-it-works" variant="secondary">
+            See the full flow <ArrowRight size={16} />
+          </ButtonLink>
+        }
+      />
+      <div className="grid gap-4 px-6 pb-20 md:grid-cols-3 md:px-12 md:pb-28">
+        {steps.map((step, index) => (
+          <Reveal key={step.title} delay={index * 0.08}>
+            <Card className="flex h-full flex-col">
+              <div className="grid aspect-[4/3] place-items-center p-5">
+                <img src={imageSrc(step.image)} alt="" className="max-h-full w-full object-contain" />
               </div>
-              <span className="absolute left-0 top-0 z-10 grid size-7 place-items-center rounded-full bg-trukkas-blue text-[13px] font-bold text-white md:hidden">
-                {index + 1}
-              </span>
-              <span
-                className="absolute left-[13px] top-[39px] w-0.5 bg-trukkas-blue/45 md:hidden"
-                style={{
-                  height:
-                    index < steps.length - 1 ? 'calc(100% - 9px)' : 'calc(100% - 44px)',
-                }}
-              />
-              <img
-                  src={imageSrc(step.image)}
-                alt=""
-                className="aspect-[466/368] w-full rounded-[10px] object-contain drop-shadow-[0_18px_38px_rgb(0_0_0/0.08)]"
-              />
-              <h3 className="mt-6 text-[22px] font-bold tracking-[-0.01em] text-[#111111] md:mt-7 md:text-[24px]">
-                {step.title}
-              </h3>
-              <p className="mt-3 max-w-[340px] text-[13px] leading-5 text-cool-700 md:mt-4 md:text-[14px] md:leading-6">
-                {step.description}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+              <div className="border-t border-line bg-white p-6 md:p-7">
+                <p className="text-[13px] font-bold text-trukkas-blue">Step {index + 1}</p>
+                <h3 className="mt-2 text-[20px] font-bold tracking-[-0.02em] text-ink">{step.title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-muted">{step.description}</p>
+              </div>
+            </Card>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
+  )
+}
+
+function FactsSection() {
+  return (
+    <Section>
+      <div className="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x">
+        {facts.map(({ value, label, icon: Icon }, index) => (
+          <Reveal
+            key={value}
+            delay={index * 0.06}
+            className={`px-6 py-10 md:px-10 md:py-14 ${index % 2 === 1 ? 'sm:border-l sm:border-line md:border-l-0' : ''} ${
+              index > 1 ? 'sm:border-t sm:border-line md:border-t-0' : ''
+            }`}
+          >
+            <Icon size={20} className="text-trukkas-blue" />
+            <p className="mt-8 font-display text-[56px] uppercase leading-none text-ink md:text-[64px]">{value}</p>
+            <p className="mt-3 max-w-[220px] text-[15px] leading-6 text-muted">{label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   )
 }
 
 function AudienceSection() {
-  const panels = [
-    {
-      label: 'For Freight Forwarders',
-      title: 'You set the job. We handle the rest.',
-      body: 'Post a job in minutes and set your price from our recommended fare. Your money stays in escrow while verified truckers compete for the job, and the final payment is only released once your container is back.',
-      href: '#get-the-app',
-      button: 'See full flow',
-      image: truckSunset,
-    },
-    {
-      label: 'For Truckers',
-      title: 'Earn more. Keep more.',
-      body: 'Bid on jobs that fit your fleet, with the fare and bid range shown upfront. Get 30% at pickup to cover fuel and port costs, and the remaining 70% once the container is returned.',
-      button: 'For truckers',
-      href: '/for-truckers',
-      image: truckField,
-    },
-  ]
-
   return (
-    <section id="for-truckers" className="grid md:grid-cols-2">
-      {panels.map((panel) => (
-        <motion.article
-          key={panel.title}
-          className="relative min-h-[600px] overflow-hidden md:min-h-[470px]"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
-        >
-          <img
-            src={imageSrc(panel.image)}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_54/0.02)_0%,rgb(0_0_54/0.25)_45%,rgb(0_0_54/0.88)_100%)] md:bg-[linear-gradient(180deg,rgb(0_0_54/0.08),rgb(0_0_54/0.78))]" />
-          <div className="relative z-10 flex h-full max-w-[560px] flex-col justify-end px-5 pb-12 pt-64 text-white md:px-16 md:pb-16 md:pt-32">
-            <span className="mb-5 w-fit rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-trukkas-blue md:bg-white">
-              {panel.label}
-            </span>
-            <h2 className="max-w-[360px] text-[31px] font-bold leading-[1.1] tracking-[-0.02em] md:max-w-none md:text-[46px] md:leading-[1.04]">
-              {panel.title}
-            </h2>
-            <p className="mt-5 max-w-[350px] text-[15px] font-medium leading-6 text-white md:max-w-none md:leading-7 md:text-white/90">
-              {panel.body}
-            </p>
-            <a
-              href={panel.href}
-              className="focus-ring mt-6 inline-flex h-9 w-[146px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[6px] bg-trukkas-blue px-4 py-2 text-[11px] font-bold text-white shadow-[0px_4px_40px_0px_#0241E84D] transition hover:-translate-y-0.5 md:mt-7 md:h-11 md:w-fit md:rounded-[5px] md:px-5 md:py-0 md:text-[13px]"
-            >
-              {panel.button} <ArrowRight size={14} className="md:size-[15px]" />
-            </a>
-          </div>
-        </motion.article>
-      ))}
-    </section>
-  )
-}
-
-function StoreBadge({
-  href,
-  image,
-  label,
-}: {
-  href: string
-  image: ImageAsset
-  label: string
-}) {
-  return (
-    <a
-      href={href}
-      aria-label={label}
-      className="focus-ring inline-flex h-12 w-[159px] items-center justify-center rounded-[6px] transition hover:-translate-y-0.5"
-    >
-      <img
-        src={imageSrc(image)}
-        alt={label}
-        className="h-full w-full rounded-[6px]"
-      />
-    </a>
-  )
-}
-
-function RouteCard() {
-  const routes = [
-    ['Tin Can Island', 'Tin Can Island, Lagos', true],
-    [
-      'Sagamu Industrial Logistics Park',
-      'Sagamu-Benin Expressway, Sagamu, Ogun State',
-      false,
-    ],
-  ] as const
-
-  return (
-    <div className="rounded-[12px] bg-white p-4 shadow-soft">
-      {routes.map(([title, subtitle, active]) => (
-        <div
-          key={title}
-          className="flex items-center justify-between gap-3 rounded-[8px] px-3 py-4"
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              className={`size-3 rounded-full ${active ? 'bg-trukkas-blue' : 'bg-success'}`}
-            />
-            <div className="min-w-0">
-              <p className="truncate text-[13px] font-bold text-trukkas-dark-blue">
-                {title}
-              </p>
-              <p className="truncate text-[10px] text-cool-600">{subtitle}</p>
-            </div>
-          </div>
-          <ChevronRight className="shrink-0 text-cool-700" size={16} />
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function AppSection() {
-  return (
-    <section id="get-the-app" className="relative overflow-hidden bg-trukkas-bg-alt py-28 md:py-40">
-      <motion.div
-        className="absolute right-8 top-12 hidden w-[320px] md:block"
-        initial={{ opacity: 0, x: 40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-      >
-        <DocumentsCard />
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-28 left-8 hidden w-[350px] md:block"
-        initial={{ opacity: 0, x: -40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-      >
-        <RouteCard />
-      </motion.div>
-
-      <div className="container-shell relative z-10 text-center">
-        <span className="rounded-full bg-trukkas-blue/10 px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-          Get the app
-        </span>
-        <h2 className="mx-auto mt-9 max-w-[720px] text-[46px] font-bold leading-[1.02] tracking-[-0.02em] text-[#111111] md:text-[66px]">
-          The freight marketplace in your pocket.
-        </h2>
-        <p className="mx-auto mt-6 max-w-[500px] text-[15px] font-medium leading-7 text-cool-700">
-          Forwarders post and track jobs, and drivers run every trip, from one
-          app on iOS and Android. Trucking companies manage their fleet{' '}
-          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>.
-        </p>
-        <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8 md:gap-3">
-          <StoreBadge
-            href="#contact"
-            image={appStoreButton}
-            label="Download on the App Store"
-          />
-          <StoreBadge
-            href="#contact"
-            image={playStoreButton}
-            label="Download on the Play Store"
-          />
-        </div>
+    <Section id="for-truckers">
+      <SectionHeader lead="Built for both sides of the load." rest="Forwarders set the job. Truckers move it." />
+      <div className="grid gap-4 px-6 pb-20 md:grid-cols-2 md:px-12 md:pb-28">
+        {audiences.map((panel, index) => (
+          <Reveal key={panel.title} delay={index * 0.08}>
+            <article className="relative flex min-h-[520px] overflow-hidden rounded-[18px] md:min-h-[560px]">
+              <Parallax className="absolute inset-0" distance={30} zoom={1.1}>
+                <img src={imageSrc(panel.image)} alt="" className="h-full w-full object-cover" />
+              </Parallax>
+              <div className="absolute inset-x-0 bottom-0 h-3/4 bg-[linear-gradient(180deg,rgb(10_15_41/0),rgb(10_15_41/0.82))]" />
+              <div className="relative mt-auto p-7 text-white md:p-10">
+                <p className="text-[14px] text-white/75">{panel.label}</p>
+                <h3 className="mt-2 max-w-[420px] text-[30px] font-bold leading-[1.1] tracking-[-0.025em] md:text-[36px]">
+                  {panel.title}
+                </h3>
+                <p className="mt-3 max-w-[440px] text-[15px] leading-6 text-white/80">{panel.body}</p>
+                <a
+                  href={panel.href}
+                  className="focus-ring group mt-6 inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 text-[14px] font-bold text-ink transition-colors hover:bg-[#e8ecff]"
+                >
+                  {panel.button}
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
 
 function HomeScreen() {
   return (
     <PageTransition>
-      <div className="bg-trukkas-bg-alt pt-6">
-        <HeroSection />
-        <HowItWorksSection />
-        <AudienceSection />
-        <AppSection />
-        <SiteFooter />
-      </div>
+      <HeroSection />
+      <Ticker />
+      <HowItWorksSection />
+      <FactsSection />
+      <AudienceSection />
+      <GetTheApp />
+      <SiteFooter />
     </PageTransition>
   )
 }

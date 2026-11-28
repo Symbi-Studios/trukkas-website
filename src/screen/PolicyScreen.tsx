@@ -1,4 +1,4 @@
-import GeneralNav from '../components/GeneralNav'
+import { PageHero, Section } from '../components/layout/Frame'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
 import type { PolicyContentBlock, PolicyDocument } from '../data/policies'
@@ -47,50 +47,17 @@ function PolicyBlock({ block }: { block: PolicyContentBlock }) {
 function PolicyScreen({ policy }: PolicyScreenProps) {
   return (
     <PageTransition>
-      <div className="min-h-screen bg-trukkas-bg-alt">
-        <GeneralNav ctaHref="/#get-the-app" />
-        <section className="bg-[linear-gradient(180deg,#78D7FF_0%,#E8ECF1_58%,#EEEFEA_100%)] px-6 pb-16 pt-32 text-center md:pb-24 md:pt-44">
-          <div className="mx-auto max-w-[920px]">
-            <span className="inline-flex rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-              {policy.eyebrow}
-            </span>
-            <h1 className="mx-auto mt-6 max-w-[850px] text-[42px] font-bold leading-[0.98] tracking-[-0.02em] text-[#101010] md:text-[78px]">
-              {policy.title}
-            </h1>
-            <p className="mx-auto mt-5 max-w-[640px] text-[13px] font-bold leading-6 text-[#151515] md:text-[16px]">
-              {policy.description}
-            </p>
-            <p className="mt-4 text-[12px] font-bold text-[#151515]/65">
-              {policy.updatedLabel}
-            </p>
+      <PageHero eyebrow={policy.eyebrow} title={policy.title} description={`${policy.description} ${policy.updatedLabel}.`} />
+      <Section>
+        <article className="max-w-[820px] px-6 py-16 md:px-12 md:py-24">
+          <div className="grid gap-4">
+            {policy.content.map((block, index) => (
+              <PolicyBlock key={`${block.kind}-${index}-${block.text}`} block={block} />
+            ))}
           </div>
-        </section>
-
-        <section className="bg-trukkas-bg-alt px-5 py-14 md:py-24">
-          <article className="mx-auto max-w-[980px] rounded-[18px] bg-white px-5 py-8 shadow-[0_24px_70px_rgb(0_0_0/0.08)] md:px-12 md:py-12">
-            {/* <div className="mb-10 flex flex-col gap-4 border-b border-cool-300 pb-8 md:flex-row md:items-center md:justify-between">
-              <div>
-                <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-trukkas-blue">
-                  Source document
-                </p>
-                <p className="mt-2 text-[14px] font-bold text-[#101010]">
-                  {policy.sourceFile}
-                </p>
-              </div>
-              <Button href="/" variant="secondary" className="w-fit rounded-[6px]">
-                Back home
-              </Button>
-            </div> */}
-
-            <div className="grid gap-4">
-              {policy.content.map((block, index) => (
-                <PolicyBlock key={`${block.kind}-${index}-${block.text}`} block={block} />
-              ))}
-            </div>
-          </article>
-        </section>
-        <SiteFooter />
-      </div>
+        </article>
+      </Section>
+      <SiteFooter />
     </PageTransition>
   )
 }

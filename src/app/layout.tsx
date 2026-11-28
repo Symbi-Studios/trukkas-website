@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next'
+import { Anton } from 'next/font/google'
 import '../index.css'
 import RootLayout from '../layout/RootLayout'
 import { absoluteUrl, siteName, siteUrl } from '../lib/seo'
+
+const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -109,7 +112,14 @@ export default function AppLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={anton.variable}>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

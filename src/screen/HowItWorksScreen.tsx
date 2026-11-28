@@ -1,6 +1,6 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   CheckSquare,
   CircleDollarSign,
@@ -12,16 +12,15 @@ import {
   User,
   Users,
 } from 'lucide-react'
-import { type ComponentType, useMemo, useState } from 'react'
-import GeneralNav from '../components/GeneralNav'
+import { type ComponentType, useMemo, useRef, useState } from 'react'
+import tripPhone from '../assets/app-trip-phone.png'
+import GetTheApp from '../components/GetTheApp'
+import { ButtonLink, PageHero, Section, SectionHeader } from '../components/layout/Frame'
+import { easeOutExpo } from '../components/motion/Reveal'
+import { acrossLine, useViewportProgress } from '../components/motion/useViewportProgress'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
-import { companySignupUrl } from '../lib/links'
-import { imageSrc, type ImageAsset } from '../lib/assets'
-import appStoreButton from '../assets/app-store-button-tight.png'
-import orderPhoneImage from '../assets/app-trip-phone.png'
-import playStoreButton from '../assets/play-store-button-tight.png'
-import truckSunset from '../assets/truck-sunset.png'
+import { imageSrc } from '../lib/assets'
 
 type Audience = 'forwarders' | 'truckers'
 
@@ -134,197 +133,88 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
   ],
 }
 
-function HeroSection() {
-  return (
-    <section className="relative overflow-hidden bg-trukkas-bg-alt pb-13 pt-25 md:min-h-[760px] md:pb-20 md:pt-[150px]">
-      <div className="container-shell grid items-center gap-5 md:grid-cols-[1.18fr_0.82fr] md:gap-12">
-        <motion.div
-          className="relative z-10 max-w-[700px] pt-8 md:pt-0"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-        >
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#e9fff0] px-2 py-1 text-[8px] font-bold text-success md:text-[11px]">
-            <span className="size-1.5 rounded-full bg-success" />
-            How it works
-          </span>
-          <h1 className="mt-5 max-w-[720px] text-[43px] font-bold leading-[0.94] tracking-[-0.02em] text-[#101010] md:mt-8 md:text-[74px] lg:text-[82px]">
-            Every step.
-            <br />
-            Visible. Verified.
-          </h1>
-          <p className="mt-5 max-w-[560px] text-[13px] font-bold leading-5 text-[#151515] md:mt-8 md:text-[17px] md:leading-7">
-            Trukkas isn&apos;t just a booking platform. It&apos;s an end-to-end freight
-            execution system built to eliminate delays, disputes, and payment friction.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="relative mx-auto h-[330px] w-full max-w-[420px] overflow-hidden md:h-[590px] md:max-w-[470px]"
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.12, duration: 0.65, ease: 'easeOut' }}
-        >
-          <img
-            src={imageSrc(orderPhoneImage)}
-            alt="Trukkas app trip details screen showing a job in transit"
-            className="absolute left-1/2 top-0 w-[300px] -translate-x-1/2 md:w-[470px]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgb(238_239_234/0),#eeefea_82%)] md:h-48" />
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-function AudienceTabs({
-  audience,
-  setAudience,
-}: {
-  audience: Audience
-  setAudience: (audience: Audience) => void
-}) {
+function AudienceTabs({ audience, setAudience }: { audience: Audience; setAudience: (audience: Audience) => void }) {
   const options: Array<{ id: Audience; label: string }> = [
-    { id: 'forwarders', label: 'For Freight Forwarders' },
-    { id: 'truckers', label: 'For Truckers & Drivers' },
+    { id: 'forwarders', label: 'Freight forwarders' },
+    { id: 'truckers', label: 'Truckers and drivers' },
   ]
-
   return (
-    <div id="for-truckers" className="flex justify-center bg-trukkas-bg-alt">
-      <div className="inline-flex rounded-[5px] bg-white p-1 shadow-[0_1px_0_rgb(0_0_0/0.08)]">
-        {options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className={`h-8 rounded-[4px] px-3 text-[10px] font-bold transition md:h-9 md:px-4 md:text-[12px] ${
-              audience === option.id
-                ? 'bg-trukkas-blue text-white shadow-button'
-                : 'text-[#111111] hover:text-trukkas-blue'
-            }`}
-            onClick={() => setAudience(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+    <div className="inline-flex rounded-[10px] bg-surface p-1 ring-1 ring-inset ring-line" role="tablist">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          role="tab"
+          aria-selected={audience === option.id}
+          className={`relative h-9 rounded-[8px] px-4 text-[14px] font-bold transition-colors ${
+            audience === option.id ? 'text-ink' : 'text-muted hover:text-ink'
+          }`}
+          onClick={() => setAudience(option.id)}
+        >
+          {audience === option.id && (
+            <motion.span
+              layoutId="audience-tab"
+              className="absolute inset-0 rounded-[8px] bg-white shadow-[0_1px_2px_rgb(10_15_41/0.08)] ring-1 ring-inset ring-line"
+              transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+            />
+          )}
+          <span className="relative">{option.label}</span>
+        </button>
+      ))}
     </div>
   )
 }
 
+const lineAt60 = acrossLine(0.6)
+
 function Timeline({ audience }: { audience: Audience }) {
   const steps = useMemo(() => timelineCopy[audience], [audience])
+  const listRef = useRef<HTMLOListElement>(null)
+  const progress = useViewportProgress(listRef, lineAt60)
+  const still = useReducedMotion()
 
   return (
-    <section className="bg-trukkas-bg-alt pb-22 pt-18 md:pb-36 md:pt-24">
-      <div className="container-shell">
-        <div className="relative mx-auto max-w-[1100px]">
-          <span className="absolute left-7 top-5 h-[calc(100%-12px)] w-0.5 bg-trukkas-blue md:left-1/2 md:-translate-x-1/2" />
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={audience}
-              className="grid gap-13 md:gap-20"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.26, ease: 'easeOut' }}
-            >
-              {steps.map((step, index) => {
-                const Icon = step.icon
-                const isLeft = index % 2 === 0
-
-                return (
-                  <motion.article
-                    key={`${step.title}-${index}`}
-                    className={`relative grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 md:grid-cols-[1fr_72px_1fr] md:items-start md:gap-x-0 ${
-                      isLeft ? '' : 'md:text-left'
-                    }`}
-                    initial={{ opacity: 0, y: 34 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.35, margin: '-80px 0px' }}
-                    transition={{
-                      duration: 0.55,
-                      ease: 'easeOut',
-                      delay: Math.min(index * 0.04, 0.18),
-                    }}
-                  >
-                    <div className="relative z-10 col-start-1 row-start-1 grid size-11 place-items-center justify-self-center rounded-full border-[3px] border-trukkas-blue bg-trukkas-bg-alt text-trukkas-blue md:absolute md:left-1/2 md:top-0 md:size-[58px] md:-translate-x-1/2">
-                      <Icon size={22} strokeWidth={2.25} />
-                    </div>
-
-                    <div
-                      className={`col-start-2 min-w-0 ${
-                        isLeft ? 'md:col-start-1 md:pr-20' : 'md:col-start-3 md:pl-20'
-                      }`}
-                    >
-                      <p className="text-[11px] font-bold uppercase text-trukkas-blue md:text-[12px]">
-                        Step {String(index + 1).padStart(2, '0')}
-                      </p>
-                      <h2 className="mt-3 max-w-[360px] text-[22px] font-bold leading-[1.12] tracking-[-0.01em] text-[#101010] md:text-[24px]">
-                        {step.title}
-                      </h2>
-                      <p className="mt-4 max-w-[390px] text-[12px] font-medium leading-5 text-cool-700 md:text-[13px] md:leading-6">
-                        {step.description}
-                      </p>
-                    </div>
-                  </motion.article>
-                )
-              })}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function StoreBadge({
-  href,
-  image,
-  label,
-}: {
-  href: string
-  image: ImageAsset
-  label: string
-}) {
-  return (
-    <a
-      href={href}
-      aria-label={label}
-      className="focus-ring inline-flex h-12 w-[159px] items-center justify-center rounded-[6px] transition hover:-translate-y-0.5"
-    >
-      <img src={imageSrc(image)} alt={label} className="h-full w-full rounded-[6px]" />
-    </a>
-  )
-}
-
-function AppDownloadSection() {
-  return (
-    <section id="get-the-app" className="relative min-h-[470px] overflow-hidden bg-trukkas-dark-blue md:min-h-[610px]">
-      <img
-        src={imageSrc(truckSunset)}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_54/0.16),rgb(0_0_54/0.35))]" />
-      <div className="container-shell relative z-10 flex min-h-[470px] flex-col items-center justify-center px-2 py-18 text-center text-white md:min-h-[610px]">
-        <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-          Get the app
-        </span>
-        <h2 className="mt-6 max-w-[620px] text-[39px] font-bold leading-[1.02] tracking-[-0.02em] md:text-[58px]">
-          The freight marketplace in your pocket.
-        </h2>
-        <p className="mt-5 max-w-[580px] text-[13px] font-medium leading-6 text-white/90 md:text-[15px]">
-          Forwarders post and track jobs, and drivers run every trip, from one
-          app on iOS and Android. Trucking companies manage their fleet{' '}
-          <a href={companySignupUrl} className="underline underline-offset-2 hover:opacity-80">on the web</a>.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />
-          <StoreBadge href="#contact" image={playStoreButton} label="Download on the Play Store" />
-        </div>
-      </div>
-    </section>
+    <div className="relative px-6 pb-20 md:px-12 md:pb-28">
+      <AnimatePresence mode="wait">
+        <motion.ol
+          key={audience}
+          ref={listRef}
+          className="relative border-t border-line"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.4, ease: easeOutExpo }}
+        >
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: still ? 1 : progress }}
+            className="absolute -left-[25px] top-0 h-full w-0.5 origin-top bg-trukkas-blue md:-left-[49px]"
+          />
+          {steps.map((step, index) => {
+            const Icon = step.icon
+            return (
+              <motion.li
+                key={step.title}
+                className="grid gap-4 border-b border-line py-8 md:grid-cols-[120px_1fr_1.1fr] md:gap-10 md:py-10"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 0.7, ease: easeOutExpo }}
+              >
+                <div className="flex items-center gap-3 md:block">
+                  <span className="grid size-10 place-items-center rounded-[10px] bg-surface text-trukkas-blue ring-1 ring-inset ring-line">
+                    <Icon size={18} />
+                  </span>
+                  <p className="text-[13px] font-bold text-muted md:mt-4">Step {String(index + 1).padStart(2, '0')}</p>
+                </div>
+                <h3 className="text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-ink md:text-[26px]">{step.title}</h3>
+                <p className="text-[16px] leading-7 text-muted">{step.description}</p>
+              </motion.li>
+            )
+          })}
+        </motion.ol>
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -333,14 +223,30 @@ function HowItWorksScreen() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-trukkas-bg-alt">
-        <GeneralNav activeHref="/how-it-works" />
-        <HeroSection />
-        <AudienceTabs audience={audience} setAudience={setAudience} />
+      <PageHero
+        eyebrow="How it works"
+        title={'Every step.\nVisible. Verified.'}
+        description="Trukkas is an end-to-end freight execution system, built to remove delays, disputes and payment friction from every container move."
+        visual={
+          <img
+            src={imageSrc(tripPhone)}
+            alt="Trukkas app trip details screen showing a job in transit"
+            className="mx-auto w-[380px] translate-y-24"
+          />
+        }
+      >
+        <ButtonLink href="#flow">See the flow</ButtonLink>
+      </PageHero>
+      <Section id="flow">
+        <SectionHeader
+          lead="Eight steps, start to finish."
+          rest="Pick your side to see how a job moves."
+          action={<AudienceTabs audience={audience} setAudience={setAudience} />}
+        />
         <Timeline audience={audience} />
-        <AppDownloadSection />
-        <SiteFooter />
-      </div>
+      </Section>
+      <GetTheApp />
+      <SiteFooter />
     </PageTransition>
   )
 }

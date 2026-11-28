@@ -1,17 +1,15 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import GeneralNav from '../components/GeneralNav'
+import GetTheApp from '../components/GetTheApp'
+import { PageHero, Section, SectionHeader } from '../components/layout/Frame'
+import { Parallax, Reveal } from '../components/motion/Reveal'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
-import { imageSrc, type ImageAsset } from '../lib/assets'
-import appStoreButton from '../assets/app-store-button-tight.png'
-import playStoreButton from '../assets/play-store-button-tight.png'
+import { imageSrc } from '../lib/assets'
 import safetyDocumentsCard from '../assets/safety-documents-card.png'
 import safetyEscrowCard from '../assets/safety-escrow-card.png'
 import safetyProgressCard from '../assets/safety-progress-card.png'
 import safetyVerificationCard from '../assets/safety-verification-card.png'
-import truckSunset from '../assets/truck-sunset.png'
 
 const trustSteps = [
   {
@@ -48,153 +46,44 @@ const trustSteps = [
   },
 ]
 
-function Eyebrow({ children }: { children: string }) {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[8px] font-bold text-success md:text-[11px]">
-      <span className="size-1.5 rounded-full bg-success" />
-      {children}
-    </span>
-  )
-}
-
-function HeroSection() {
-  return (
-    <section className="bg-[linear-gradient(180deg,#55b9d8_0%,#b9e2e9_48%,#eeefea_100%)] pb-24 pt-24 md:min-h-[760px] md:pb-32 md:pt-[250px]">
-      <motion.div
-        className="container-shell text-center"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
-      >
-        <Eyebrow>Safety &amp; trust</Eyebrow>
-        <h1 className="mx-auto mt-6 max-w-[880px] text-[38px] font-bold leading-[0.98] tracking-[-0.02em] text-[#101010] md:text-[82px]">
-          Trust isn&apos;t assumed.
-          <br />
-          It&apos;s built in.
-        </h1>
-        <p className="mx-auto mt-5 max-w-[560px] text-[12px] font-bold leading-5 text-[#151515] md:text-[15px] md:leading-6">
-          Verified drivers. Escrowed payments. Logged movements. Accountability is
-          not a feature on Trukkas. It is how the platform works.
-        </p>
-      </motion.div>
-    </section>
-  )
-}
-
-function TrustStep({
-  step,
-  index,
-}: {
-  step: (typeof trustSteps)[number]
-  index: number
-}) {
-  const textBlock = (
-    <div className="max-w-[520px]">
-      <span className="block text-[92px] font-bold leading-none tracking-[-0.04em] text-[#c5d5ff] md:text-[128px]">
-        {step.number}
-      </span>
-      <h2 className="mt-5 text-[31px] font-bold leading-[0.98] tracking-[-0.02em] text-[#101010] md:text-[42px]">
-        {step.title}
-      </h2>
-      <p className="mt-6 text-[12px] font-bold leading-5 text-[#151515] md:text-[14px] md:leading-6">
-        {step.description}
-      </p>
-    </div>
-  )
-
-  const imageBlock = (
-    <img
-      src={imageSrc(step.image)}
-      alt=""
-      className="mx-auto w-full max-w-[380px] rounded-[16px] md:max-w-[465px]"
-    />
-  )
-
-  return (
-    <motion.article
-      className="grid gap-8 md:grid-cols-2 md:items-center md:gap-22"
-      initial={{ opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ delay: Math.min(index * 0.04, 0.12), duration: 0.55, ease: 'easeOut' }}
-    >
-      <div className={step.imageFirst ? 'md:order-1' : 'md:order-2'}>{imageBlock}</div>
-      <div className={step.imageFirst ? 'md:order-2' : 'md:order-1'}>{textBlock}</div>
-    </motion.article>
-  )
-}
-
 function TrustSystemSection() {
   return (
-    <section className="bg-trukkas-bg-alt pb-20 pt-8 md:pb-34 md:pt-4">
-      <div className="container-shell grid gap-16 md:gap-24">
-        {trustSteps.map((step, index) => (
-          <TrustStep key={step.number} step={step} index={index} />
+    <Section>
+      <SectionHeader lead="Four layers of protection." rest="The same rules apply to every job, every trucker and every forwarder." />
+      <div className="border-t border-line">
+        {trustSteps.map((step) => (
+          <article
+            key={step.number}
+            className={`grid border-b border-line last:border-b-0 md:grid-cols-2 ${step.imageFirst ? '' : 'md:[&>*:first-child]:order-2'}`}
+          >
+            <div className="grid place-items-center bg-surface px-6 py-12 md:px-12 md:py-16">
+              <Parallax distance={24} className="w-full max-w-[440px]">
+                <img src={imageSrc(step.image)} alt="" className="w-full" />
+              </Parallax>
+            </div>
+            <Reveal className={`flex flex-col justify-center px-6 py-12 md:px-14 md:py-16 ${step.imageFirst ? 'md:border-l' : 'md:border-r'} border-line`}>
+              <p className="font-display text-[44px] leading-none text-trukkas-blue">{step.number}</p>
+              <h3 className="mt-6 text-[28px] font-bold leading-[1.12] tracking-[-0.025em] text-ink md:text-[34px]">{step.title}</h3>
+              <p className="mt-4 max-w-[520px] text-[16px] leading-7 text-muted">{step.description}</p>
+            </Reveal>
+          </article>
         ))}
       </div>
-    </section>
-  )
-}
-
-function StoreBadge({
-  href,
-  image,
-  label,
-}: {
-  href: string
-  image: ImageAsset
-  label: string
-}) {
-  return (
-    <a
-      href={href}
-      aria-label={label}
-      className="focus-ring inline-flex h-12 w-[159px] items-center justify-center rounded-[6px] transition hover:-translate-y-0.5"
-    >
-      <img src={imageSrc(image)} alt={label} className="h-full w-full rounded-[6px]" />
-    </a>
-  )
-}
-
-function AppDownloadSection() {
-  return (
-    <section id="get-the-app" className="relative min-h-[470px] overflow-hidden bg-trukkas-dark-blue md:min-h-[560px]">
-      <img
-        src={imageSrc(truckSunset)}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_54/0.14),rgb(0_0_54/0.4))]" />
-      <div className="container-shell relative z-10 flex min-h-[470px] flex-col items-center justify-center px-2 py-18 text-center text-white md:min-h-[560px]">
-        <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-trukkas-blue">
-          Get the app
-        </span>
-        <h2 className="mt-6 max-w-[760px] text-[35px] font-bold leading-[1.02] tracking-[-0.02em] md:text-[52px]">
-          A platform you can trust with your cargo and your money.
-        </h2>
-        <p className="mt-5 max-w-[680px] text-[13px] font-medium leading-6 text-white/90 md:text-[15px]">
-          The same rules apply to every job, every trucker and every forwarder on
-          the platform.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <StoreBadge href="#contact" image={appStoreButton} label="Download on the App Store" />
-          <StoreBadge href="#contact" image={playStoreButton} label="Download on the Play Store" />
-        </div>
-      </div>
-    </section>
+    </Section>
   )
 }
 
 function SafetyTrustScreen() {
   return (
     <PageTransition>
-      <div className="min-h-screen bg-trukkas-bg-alt">
-        <GeneralNav activeHref="/safety-and-trust" />
-        <HeroSection />
-        <TrustSystemSection />
-        <AppDownloadSection />
-        <SiteFooter />
-      </div>
+      <PageHero
+        eyebrow="Safety and trust"
+        title={"Trust isn't assumed.\nIt's built in."}
+        description="Verified drivers. Escrowed payments. Logged movements. Accountability is not a feature on Trukkas. It is how the platform works."
+      />
+      <TrustSystemSection />
+      <GetTheApp />
+      <SiteFooter />
     </PageTransition>
   )
 }

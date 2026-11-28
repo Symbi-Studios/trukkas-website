@@ -2,12 +2,17 @@
 
 @theme {
   --font-sans: 'Satoshi', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), 'Anton', Impact, 'Arial Narrow', sans-serif;
 
   --color-trukkas-dark-blue: #000036;
   --color-trukkas-blue: #0241e8;
   --color-trukkas-light-blue: #78d7ff;
   --color-trukkas-bg: #e8ecf1;
-  --color-trukkas-bg-alt: #eeefea;
+  --color-trukkas-bg-alt: #ffffff;
+  --color-line: #e9ebf0;
+  --color-surface: #f7f8fa;
+  --color-ink: #0a0f29;
+  --color-muted: #6b7286;
   --color-cool-700: #4a5567;
   --color-cool-600: #718097;
   --color-cool-500: #a1aebf;
@@ -48,8 +53,8 @@
     margin: 0;
     min-width: 320px;
     min-height: 100svh;
-    color: #000036;
-    background: #f6f7fb;
+    color: #0a0f29;
+    background: #ffffff;
     font-family: var(--font-sans);
     font-synthesis: none;
     letter-spacing: 0;
@@ -96,6 +101,14 @@
     outline-color: #0241e8;
   }
 
+  .marquee-track {
+    animation: marquee linear infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
   .hide-scrollbar {
     scrollbar-width: none;
   }
@@ -103,4 +116,81 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glass-sheen {
+  0% {
+    background-position: 0 0, 130% 0;
+  }
+  100% {
+    background-position: 0 0, -130% 0;
+  }
+}
+
+.glass-sheen {
+  animation: glass-sheen 7s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(1 172 78 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(1 172 78 / 0);
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .glass-sheen,
+  .animate-float,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
 }
