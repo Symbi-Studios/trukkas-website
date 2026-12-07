@@ -7,7 +7,7 @@ import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
 import { imageSrc } from '../lib/assets'
 import safetyDocumentsCard from '../assets/safety-documents-card.png'
-import safetyEscrowCard from '../assets/safety-escrow-card.png'
+import safetyPaymentCard from '../assets/safety-payment-card.png'
 import safetyProgressCard from '../assets/safety-progress-card.png'
 import safetyVerificationCard from '../assets/safety-verification-card.png'
 
@@ -22,17 +22,17 @@ const trustSteps = [
   },
   {
     number: '02',
-    title: 'Your money is held until the job is actually done.',
+    title: 'Your money is in escrow and paid out as the job gets done.',
     description:
-      'You fund the job into escrow before it goes out for offers. 30% is released when the driver picks up your cargo. The remaining 70% stays locked until the container is returned and you confirm it. If there is a dispute, the payment is frozen until it is resolved.',
-    image: safetyEscrowCard,
+      'Posting a job is free. When you accept a bid, the price for those trucks goes from your wallet into escrow. Each truck is then paid out in three parts: 20% when the driver starts the trip, 50% when your container is picked up and 30% when it is returned. If there is a dispute, the payment is frozen until it is resolved.',
+    image: safetyPaymentCard,
     imageFirst: false,
   },
   {
     number: '03',
     title: 'No truck moves on bad paperwork.',
     description:
-      'Your TDO, Terminal Exit Note and Customs Gate Pass are reviewed before your job goes live. If a document fails review, you get a specific reason and can replace just that document. At the pickup terminal, the driver confirms the documents in the app before touching the cargo.',
+      'The TDO, Terminal Exit Note, Customs Gate Pass and Delivery Order for each container are reviewed before your job goes live. If a document fails review, you get a specific reason and can replace just that document. At the pickup terminal, the driver confirms the documents in the app before touching the cargo.',
     image: safetyDocumentsCard,
     imageFirst: true,
   },

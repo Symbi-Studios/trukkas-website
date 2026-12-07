@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { useRef } from 'react'
 import activeJobCardImage from '../assets/hero-active-job-card.png'
-import escrowTimelineCardImage from '../assets/hero-escrow-timeline-card.png'
+import paymentTimelineCardImage from '../assets/hero-payment-timeline-card.png'
 import phoneImage from '../assets/app-home-phone.png'
 import stepBidCard from '../assets/step-bid-card.png'
 import stepDocumentsCard from '../assets/step-documents-card.png'
@@ -35,45 +35,45 @@ const tickerItems = [
   { icon: ShieldCheck, label: 'Escrow-backed on every job' },
   { icon: FileCheck2, label: 'Documents reviewed before dispatch' },
   { icon: MapPin, label: 'Live trip tracking' },
-  { icon: Wallet, label: '30% at pickup' },
+  { icon: Wallet, label: 'Truckers paid 20/50/30' },
   { icon: BadgeCheck, label: 'Verified truckers and drivers' },
   { icon: Truck, label: 'Multi-truck jobs, one bid' },
-  { icon: Clock3, label: '48 hours free time at delivery' },
+  { icon: Clock3, label: 'Fixed daily demurrage, none at pickup' },
 ]
 
 const steps = [
   {
     title: 'Submit your job',
     description:
-      'Add pickup, destination and cargo, then upload the TDO, Terminal Exit Note and Customs Gate Pass. Our ops team reviews every document before your job goes live.',
+      'Add pickup, destination and cargo, then upload the TDO, Terminal Exit Note, Customs Gate Pass and Delivery Order for each container. Our ops team reviews every document before your job goes live.',
     image: stepDocumentsCard,
   },
   {
     title: 'Set your price, pick your trucker',
     description:
-      'Start from the Trukkas recommended fare and fund the job into escrow. Verified truckers send offers with their price and rating, and you accept the one that works.',
+      'Start from the Trukkas recommended fare. Posting is free. Verified truckers send offers with their price and rating, and your money goes into escrow when you accept one.',
     image: stepBidCard,
   },
   {
     title: 'Track it, confirm it, done',
     description:
-      'Follow your cargo live. The trucker gets 30% at pickup. Share your unlock code at delivery, then confirm the container is back to release the final 70%.',
+      'Follow your cargo live. The trucker is paid 20% when the trip starts and 50% at pickup. Share your unlock code at delivery, and the last 30% is paid when the container is returned.',
     image: stepTrackingCard,
   },
 ]
 
 const facts = [
-  { value: '100%', label: 'of the fare held in escrow before offers open', icon: Lock },
-  { value: '3', label: 'documents reviewed before every job goes live', icon: FileCheck2 },
-  { value: '30%', label: 'paid to the trucker at pickup', icon: Wallet },
-  { value: '48 hrs', label: 'free time at delivery before demurrage', icon: Clock3 },
+  { value: 'Free', label: 'to post a job. Nothing goes into escrow until you accept a bid', icon: Lock },
+  { value: '4', label: 'documents checked for every container before the job goes live', icon: FileCheck2 },
+  { value: '20%', label: 'paid to the trucker when the trip starts, 50% at pickup, 30% at return', icon: Wallet },
+  { value: 'Fixed', label: 'daily demurrage rate, and no demurrage at pickup', icon: Clock3 },
 ]
 
 const audiences = [
   {
     label: 'For freight forwarders',
     title: 'You set the job. We handle the rest.',
-    body: 'Post a job in minutes, set your price from our recommended fare and keep the money in escrow until your container is back.',
+    body: 'Post a job for free in minutes and set your price from our recommended fare. Your money goes into escrow when you accept a bid and is paid out as the trip moves.',
     href: '/how-it-works',
     button: 'See how it works',
     image: truckSunset,
@@ -81,7 +81,7 @@ const audiences = [
   {
     label: 'For truckers',
     title: 'Earn more. Keep more.',
-    body: 'Bid on jobs that fit your fleet with the fare shown upfront. Get 30% at pickup and the rest once the container is returned.',
+    body: 'Bid on jobs that fit your fleet with the fare shown upfront. Get 20% when the trip starts, 50% at pickup and 30% when the container is returned.',
     href: '/for-truckers',
     button: 'For truckers',
     image: truckField,
@@ -164,7 +164,7 @@ function HeroSection() {
             className="absolute right-[-12px] top-[30px] w-[210px] sm:w-[250px] md:right-[-20px] md:top-[200px] md:w-[250px] lg:right-[-40px] lg:w-[320px]"
           >
             <motion.img
-              src={imageSrc(escrowTimelineCardImage)}
+              src={imageSrc(paymentTimelineCardImage)}
               alt=""
               className="animate-float w-full drop-shadow-xl [animation-delay:-3s]"
               initial={{ opacity: 0, x: 40 }}

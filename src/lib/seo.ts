@@ -19,9 +19,9 @@ export const routes = [
   },
   {
     path: '/for-truckers',
-    title: 'For Truckers | Get Paid Upfront and Complete Jobs with Trukkas',
+    title: 'For Truckers | Get Paid at Every Stage with Trukkas',
     description:
-      'Register your truck or fleet, review job details before accepting, receive 30% upfront, and get automatic settlement after completed deliveries.',
+      'Register your truck or fleet, review job details before accepting, and get paid 20% at trip start, 50% at pickup and 30% when the container is returned.',
   },
   {
     path: '/safety-and-trust',
