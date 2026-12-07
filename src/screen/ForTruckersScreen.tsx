@@ -17,15 +17,15 @@ const benefitCards: Array<{
   icon: IconType
 }> = [
   {
-    title: '30% at pickup, every job',
+    title: 'Paid at every stage of the trip',
     description:
-      'As soon as your driver confirms pickup, 30% of the fare lands in your wallet. Fuel and port costs are covered from the start of the trip.',
+      'Each truck is paid in three parts: 20% when your driver starts the trip, 50% at pickup and 30% when the container is returned. Fuel and port costs are covered from the start.',
     icon: Wallet,
   },
   {
-    title: 'Automatic settlement',
+    title: 'No chasing payments',
     description:
-      'The remaining 70% is credited when the forwarder confirms the container is back, or automatically if they don\'t respond in time. Withdraw to your bank whenever you are ready.',
+      'The money is held from the forwarder\'s wallet the moment they accept your bid, so it is there for every truck. Trukkas keeps 10% of each payment. Withdraw to your bank whenever you are ready.',
     icon: CircleDollarSign,
   },
   {
@@ -186,7 +186,7 @@ function ForTruckersScreen() {
       <PageHero
         eyebrow="For truckers"
         title={'Your truck.\nYour terms.\nReal pay.'}
-        description="See the job and the fare before you commit. Get 30% at pickup and the rest once the container is back."
+        description="See the job and the fare before you commit. Get 20% when the trip starts, 50% at pickup and 30% when the container is back."
       >
         <ButtonLink href={companySignupUrl}>
           Register your company <ArrowRight size={16} />

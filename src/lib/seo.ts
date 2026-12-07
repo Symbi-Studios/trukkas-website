@@ -7,27 +7,27 @@ export const siteName = 'Trukkas'
 export const routes = [
   {
     path: '/',
-    title: 'Trukkas | Container Trucking, Escrow, and Live Freight Tracking',
+    title: 'Trukkas | Container Trucking, Staged Payments, and Live Freight Tracking',
     description:
-      'Book verified truckers, protect freight payments with escrow, and track container deliveries from pickup to completion across Nigeria.',
+      'Book verified truckers, pay them as each trip moves forward, and track container deliveries from pickup to completion across Nigeria.',
   },
   {
     path: '/how-it-works',
     title: 'How Trukkas Works | Verified Freight Execution',
     description:
-      'See how Trukkas handles freight requests, document review, verified trucker offers, escrow payments, live tracking, and delivery confirmation.',
+      'See how Trukkas handles freight requests, document review, verified trucker offers, staged payments, live tracking, and delivery confirmation.',
   },
   {
     path: '/for-truckers',
-    title: 'For Truckers | Get Paid Upfront and Complete Jobs with Trukkas',
+    title: 'For Truckers | Get Paid at Every Stage with Trukkas',
     description:
-      'Register your truck or fleet, review job details before accepting, receive 30% upfront, and get automatic settlement after completed deliveries.',
+      'Register your truck or fleet, review job details before accepting, and get paid 20% at trip start, 50% at pickup and 30% when the container is returned.',
   },
   {
     path: '/safety-and-trust',
-    title: 'Safety and Trust | Verified Truckers and Escrowed Freight Payments',
+    title: 'Safety and Trust | Verified Truckers and Protected Freight Payments',
     description:
-      'Trukkas protects freight jobs with verified drivers, reviewed documents, escrowed payments, live GPS visibility, and logged delivery milestones.',
+      'Trukkas protects freight jobs with verified drivers, reviewed documents, staged payments, live GPS visibility, and logged delivery milestones.',
   },
   {
     path: '/contact',
@@ -71,7 +71,7 @@ export const routes = [
     hidden: true,
     title: 'Our Services | Trukkas Logistics Solutions',
     description:
-      'Explore Trukkas secure container hauling solutions, protected escrow payment structures, and reliable live GPS cargo tracking tools.',
+      'Explore Trukkas secure container hauling solutions, staged trucker payments, and reliable live GPS cargo tracking tools.',
   },
 ]
 

@@ -47,37 +47,37 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
     {
       title: 'Upload your documents for review',
       description:
-        "Upload the TDO, Terminal Exit Note and Customs Gate Pass for each container. Our ops team reviews them before your job goes live. If one is rejected, you'll see why and can replace just that document.",
+        "Upload the TDO, Terminal Exit Note, Customs Gate Pass and Delivery Order for each container. Our ops team reviews them before your job goes live. If one is rejected, you'll see why and can replace just that document.",
       icon: CheckSquare,
     },
     {
-      title: 'Set your price and fund the job',
+      title: 'Set your price',
       description:
-        'Trukkas recommends a fare for your route and cargo. Keep it or adjust it, see the full breakdown including the platform fee, and fund the job from your wallet. Your money is held in escrow from that moment.',
+        'Trukkas recommends a fare for your route and cargo. Keep it or adjust it and see the full price per truck, including the 10% service fee and VAT. Posting is free. We just check your wallet has enough.',
       icon: Lock,
     },
     {
       title: 'Compare offers and accept one',
       description:
-        "Verified trucking companies and owner-drivers send offers showing their price, rating and completed jobs. One offer covers every truck the job needs. Accept the one you want, or raise your price if you'd like more interest.",
+        "Verified trucking companies and owner-drivers send offers showing their price, rating and completed jobs. One offer covers every truck the job needs. Accept the one you want and the price for those trucks is held from your wallet. Or raise your price if you'd like more interest.",
       icon: Search,
     },
     {
       title: 'Track every milestone in real time',
       description:
-        'Follow your truck on a live map from pickup to delivery. Every stage is logged and timestamped. When the driver collects your cargo, the trucker receives 30% of the fare to cover the trip.',
+        'Follow your truck on a live map from pickup to delivery. Every stage is logged and timestamped. The trucker is paid 20% when the trip starts and 50% when your container is picked up.',
       icon: Globe2,
     },
     {
       title: 'Unlock offloading',
       description:
-        'When your cargo arrives you have 48 hours of free time. Get your unlock code in the app and share it with the driver to start offloading. If free time runs out first, demurrage is charged per day until offloading starts.',
+        'When your cargo arrives, get your unlock code in the app and share it with the driver to start offloading. A timer runs on the unlock code screen. If you are late, demurrage is charged at a fixed daily rate and paid before the code is given.',
       icon: FileText,
     },
     {
       title: 'Confirm the return. Job closed.',
       description:
-        "The driver uploads proof of delivery and returns the empty container to the terminal. Confirm the return in the app and the remaining 70% is released to the trucker. If you don't respond in time, it's released automatically.",
+        "The driver uploads proof of delivery and returns the empty container to the terminal. Confirm the return proof (the EIR, or an indemnity letter if the shipping line releases the container for an export) and the last 30% is paid to the trucker. If you don't respond in 12 hours, it's confirmed automatically.",
       icon: CircleDollarSign,
     },
   ],
@@ -113,9 +113,9 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
       icon: Users,
     },
     {
-      title: 'Pick up and receive 30%',
+      title: 'Start the trip and pick up',
       description:
-        'The driver checks the documents at the terminal and confirms pickup in the app. 30% of the fare lands in your wallet straight away to cover fuel and port costs.',
+        'You get 20% when the driver starts the trip. The driver checks the documents at the terminal and confirms pickup in the app, and another 50% lands in your wallet to cover fuel and port costs.',
       icon: Lock,
     },
     {
@@ -127,7 +127,7 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
     {
       title: 'Final payment to your wallet',
       description:
-        'Once the forwarder confirms the return, or the confirmation window passes, the remaining 70% is credited to your wallet. Late deliveries can reduce it. Withdraw to your bank account whenever you are ready.',
+        'Once the forwarder confirms the return proof, or 12 hours pass, the last 30% is credited to your wallet. Trukkas keeps 10% of each payment, and late deliveries can reduce the last one. Withdraw to your bank account whenever you are ready.',
       icon: CircleDollarSign,
     },
   ],
