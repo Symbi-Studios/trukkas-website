@@ -25,7 +25,7 @@ const benefitCards: Array<{
   {
     title: 'No chasing payments',
     description:
-      'The money is held from the forwarder\'s wallet the moment they accept your bid, so it is there for every truck. Trukkas keeps 10% of each payment. Withdraw to your bank whenever you are ready.',
+      'The money goes into escrow the moment the forwarder accepts your bid, so it is there for every truck. Trukkas keeps 10% of each payment. Withdraw to your bank whenever you are ready.',
     icon: CircleDollarSign,
   },
   {

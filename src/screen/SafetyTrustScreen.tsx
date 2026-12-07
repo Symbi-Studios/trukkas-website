@@ -22,9 +22,9 @@ const trustSteps = [
   },
   {
     number: '02',
-    title: 'Truckers are paid as the job gets done.',
+    title: 'Your money is in escrow and paid out as the job gets done.',
     description:
-      'Posting a job is free. When you accept a bid, the price for those trucks is held from your wallet. Each truck is then paid in three parts: 20% when the driver starts the trip, 50% when your container is picked up and 30% when it is returned. If there is a dispute, the payment is frozen until it is resolved.',
+      'Posting a job is free. When you accept a bid, the price for those trucks goes from your wallet into escrow. Each truck is then paid out in three parts: 20% when the driver starts the trip, 50% when your container is picked up and 30% when it is returned. If there is a dispute, the payment is frozen until it is resolved.',
     image: safetyPaymentCard,
     imageFirst: false,
   },
@@ -79,7 +79,7 @@ function SafetyTrustScreen() {
       <PageHero
         eyebrow="Safety and trust"
         title={"Trust isn't assumed.\nIt's built in."}
-        description="Verified drivers. Payments tied to the trip. Logged movements. Accountability is not a feature on Trukkas. It is how the platform works."
+        description="Verified drivers. Escrowed payments. Logged movements. Accountability is not a feature on Trukkas. It is how the platform works."
       />
       <TrustSystemSection />
       <GetTheApp />

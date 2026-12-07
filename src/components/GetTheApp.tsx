@@ -23,7 +23,7 @@ function GetTheApp() {
               <p className="text-[14px] text-muted">Forwarders and drivers</p>
               <h3 className="mt-2 text-[26px] font-bold tracking-[-0.02em] text-ink">Trukkas for iOS and Android</h3>
               <p className="mt-3 max-w-[420px] text-[15px] leading-6 text-muted">
-                Post jobs, compare offers, pay from your wallet and follow every trip. Drivers run pickups, proof of
+                Post jobs, compare offers, pay into escrow and follow every trip. Drivers run pickups, proof of
                 delivery and container returns from the same app.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">

@@ -32,7 +32,7 @@ import SiteFooter from '../components/SiteFooter'
 import { imageSrc } from '../lib/assets'
 
 const tickerItems = [
-  { icon: ShieldCheck, label: 'Money held when a bid is accepted' },
+  { icon: ShieldCheck, label: 'Escrow-backed on every job' },
   { icon: FileCheck2, label: 'Documents reviewed before dispatch' },
   { icon: MapPin, label: 'Live trip tracking' },
   { icon: Wallet, label: 'Truckers paid 20/50/30' },
@@ -51,7 +51,7 @@ const steps = [
   {
     title: 'Set your price, pick your trucker',
     description:
-      'Start from the Trukkas recommended fare. Posting is free. Verified truckers send offers with their price and rating, and the money is only held from your wallet when you accept one.',
+      'Start from the Trukkas recommended fare. Posting is free. Verified truckers send offers with their price and rating, and your money goes into escrow when you accept one.',
     image: stepBidCard,
   },
   {
@@ -63,7 +63,7 @@ const steps = [
 ]
 
 const facts = [
-  { value: 'Free', label: 'to post a job. Nothing is held until you accept a bid', icon: Lock },
+  { value: 'Free', label: 'to post a job. Nothing goes into escrow until you accept a bid', icon: Lock },
   { value: '4', label: 'documents checked for every container before the job goes live', icon: FileCheck2 },
   { value: '20%', label: 'paid to the trucker when the trip starts, 50% at pickup, 30% at return', icon: Wallet },
   { value: 'Fixed', label: 'daily demurrage rate, and no demurrage at pickup', icon: Clock3 },
@@ -73,7 +73,7 @@ const audiences = [
   {
     label: 'For freight forwarders',
     title: 'You set the job. We handle the rest.',
-    body: 'Post a job for free in minutes and set your price from our recommended fare. Money is only held from your wallet when you accept a bid.',
+    body: 'Post a job for free in minutes and set your price from our recommended fare. Your money goes into escrow when you accept a bid and is paid out as the trip moves.',
     href: '/how-it-works',
     button: 'See how it works',
     image: truckSunset,
@@ -203,7 +203,7 @@ function HowItWorksSection() {
     <Section id="how-it-works" divider={false}>
       <SectionHeader
         lead="From request to delivery."
-        rest="Every step is reviewed, paid for and tracked."
+        rest="Every step is reviewed, escrowed and tracked."
         action={
           <ButtonLink href="/how-it-works" variant="secondary">
             See the full flow <ArrowRight size={16} />

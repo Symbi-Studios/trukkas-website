@@ -10,16 +10,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   title: {
-    default: 'Trukkas | Container Trucking, Staged Payments, and Live Freight Tracking',
+    default: 'Trukkas | Container Trucking, Escrow, and Live Freight Tracking',
     template: `%s | ${siteName}`,
   },
   description:
-    'Book verified truckers, pay them as each trip moves forward, and track container deliveries from pickup to completion across Nigeria.',
+    'Book verified truckers, protect freight payments with escrow, and track container deliveries from pickup to completion across Nigeria.',
   keywords: [
     'Trukkas',
     'container trucking Nigeria',
     'freight logistics Nigeria',
     'verified truckers',
+    'freight escrow',
     'cargo tracking',
   ],
   icons: {
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'Trukkas | Container Trucking, Staged Payments, and Live Freight Tracking',
+    title: 'Trukkas | Container Trucking, Escrow, and Live Freight Tracking',
     description:
-      'Book verified truckers, pay them as each trip moves forward, and track container deliveries from pickup to completion across Nigeria.',
+      'Book verified truckers, protect freight payments with escrow, and track container deliveries from pickup to completion across Nigeria.',
     url: '/',
     siteName,
     locale: 'en_NG',
@@ -50,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Trukkas | Container Trucking, Staged Payments, and Live Freight Tracking',
+    title: 'Trukkas | Container Trucking, Escrow, and Live Freight Tracking',
     description:
-      'Book verified truckers, pay them as each trip moves forward, and track container deliveries from pickup to completion across Nigeria.',
+      'Book verified truckers, protect freight payments with escrow, and track container deliveries from pickup to completion across Nigeria.',
     images: ['/android-chrome-512x512.png'],
   },
 }
@@ -95,7 +96,7 @@ const jsonLd = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'iOS, Android',
       description:
-        'A freight logistics marketplace for verified truckers, staged payments, document review, and live cargo tracking.',
+        'A freight logistics marketplace for verified truckers, escrowed payments, document review, and live cargo tracking.',
       offers: {
         '@type': 'Offer',
         price: '0',

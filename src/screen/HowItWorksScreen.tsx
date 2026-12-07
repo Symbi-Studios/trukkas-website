@@ -59,7 +59,7 @@ const timelineCopy: Record<Audience, TimelineStep[]> = {
     {
       title: 'Compare offers and accept one',
       description:
-        "Verified trucking companies and owner-drivers send offers showing their price, rating and completed jobs. One offer covers every truck the job needs. Accept the one you want and the price for those trucks is held from your wallet. Or raise your price if you'd like more interest.",
+        "Verified trucking companies and owner-drivers send offers showing their price, rating and completed jobs. One offer covers every truck the job needs. Accept the one you want and the price for those trucks goes from your wallet into escrow. Or raise your price if you'd like more interest.",
       icon: Search,
     },
     {
